@@ -240,6 +240,7 @@
         <p>Draagbare werkplek op elke x86_64-pc of laptop:</p>
         <ul>
           <li><code>.#iso</code> — UEFI + BIOS hybride ISO (<code>zstd</code>)</li>
+          <li><code>.#lab-iso</code> — KDE Plasma 6 met Raaf en Flux</li>
           <li>Direct <code>nmtui</code>, <code>opencode</code>, <code>claude</code> en <code>tuios</code></li>
           <li>Ook bruikbaar om NixOS blijvend op schijf te zetten</li>
         </ul>
@@ -249,6 +250,15 @@
 
   <section id="snelstart">
     <h2>Snelstart</h2>
+    <h3>AI Lab · KDE Plasma 6 op je Ventoy-stick</h3>
+    <p>Start met de blauwe Raaf of kies het violette Flux. Beide 4K-achtergronden
+    horen bij de donkere desktop met snelkoppelingen voor OpenCode, Konsole, de werkbank en de handleiding.</p>
+    <div style="display:flex;gap:1rem">
+      <a href="Raaf.jpg"><img src="Raaf.jpg" width="100%" alt="Raaf · blauwe vogel met printbanen" loading="lazy"></a>
+      <a href="Flux.jpg"><img src="Flux.jpg" width="100%" alt="Flux · violette chip" loading="lazy"></a>
+    </div>
+    <pre>./scripts/exporteer.sh lab-iso</pre>
+    <p><a href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/VENTOY.md">Bouwen en starten via Ventoy</a> · Automatische lokale aanmelding met beheerrechten. Sla je werk vóór afsluiten apart op.</p>
     <h3>Repareren aan de werkbank</h3>
     <p>Begin met een fictieve sensor. Kies daarna op je eigen laptop een seriële poort en bespreek één meting tegelijk met de AI. Voor USB-DFU en debugadapters zijn er aparte lokale tools.</p>
     <div class="knoppen"><a class="knop primair" href="/werkbank/">Open de seriële lezer</a>
@@ -288,6 +298,7 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
 # 3. Export bouwen voor Ventoy of hypervisor
 ./scripts/exporteer.sh iso           # Ventoy Live ISO (zonder KVM)
 ./scripts/exporteer.sh proxmox-lxc   # Proxmox LXC tarball (zonder KVM)
+./scripts/exporteer.sh guest-lxc     # Gastcontainer met kernprofiel
 ./scripts/exporteer.sh vm-qcow2      # Universele QCOW2 VM (QEMU/libvirt/PVE)
 ./scripts/exporteer.sh proxmox-vma   # Proxmox VMA backup (qmrestore)
 
@@ -295,7 +306,7 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
 ./scripts/vm-test-lokaal.sh</code></pre>
     <div class="let">
       <b>KVM-tip:</b> in een LXC-container zonder <code>/dev/kvm</code> bouwen <code>iso</code>, <code>proxmox-lxc</code> en
-      alle evaluatiechecks direct. Voor <code>vm-qcow2</code> en <code>proxmox-vma</code> is een machine met KVM (desktop of Proxmox-node) het snelst.
+      <code>guest-lxc</code> direct. Met <code>AI_TCG=1 ./scripts/exporteer.sh all</code> bouw je ook beide VM-images via software-emulatie. Controleer de bestanden met <code>cd export &amp;&amp; sha256sum -c SHA256SUMS</code>.
     </div>
   </section>
 
@@ -320,7 +331,7 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
     <ol class="fasen">
       <li><b>Inventarisatie van de werkplek</b> <span class="badge b-ok">klaar</span><br><span class="klein">Pakketten, systemd-units, Nix-tuning, sccache en projectregistratie in kaart gebracht.</span></li>
       <li><b>Nix-flake &amp; modules</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>flake.nix</code>, <code>homeModules.default</code>, <code>nixosModules.default</code> en <code>devShells</code>.</span></li>
-      <li><b>Exports voor hypervisor &amp; Ventoy</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>iso</code>, <code>proxmox-lxc</code>, <code>vm-qcow2</code>, <code>proxmox-vma</code> en <code>scripts/exporteer.sh</code>.</span></li>
+      <li><b>Exports voor hypervisor &amp; Ventoy</b> <span class="badge b-ok">eerste versie</span><br><span class="klein"><code>iso</code>, <code>lab-iso</code>, <code>proxmox-lxc</code>, <code>guest-lxc</code>, <code>vm-qcow2</code> en <code>proxmox-vma</code>.</span></li>
       <li><b>Een werkplek voor een teamgenoot</b> <span class="badge b-wip">proefversie</span><br><span class="klein">Eigen projecten en AI-account. De beheerder regelt de aanmelding en netwerkgrenzen. <a href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/GASTWERKPLEK.md">Lees de gastgids</a>.</span></li>
       <li><b>CI &amp; GitHub Releases</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatische checks en periodieke builds van ISO / LXC / QCOW2 als release-artefacten.</span></li>
       <li><b>Ventoy-persistentie</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatisch aankoppelen van een persistente datapartitie voor projecten en configs.</span></li>

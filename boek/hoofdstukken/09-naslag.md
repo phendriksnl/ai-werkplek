@@ -50,6 +50,7 @@ nieuw-project <naam>
 
 # Exports bouwen
 ./scripts/exporteer.sh iso
+./scripts/exporteer.sh lab-iso
 ./scripts/exporteer.sh proxmox-lxc
 ./scripts/exporteer.sh guest-lxc
 ./scripts/exporteer.sh vm-qcow2

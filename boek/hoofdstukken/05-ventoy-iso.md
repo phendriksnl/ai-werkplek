@@ -14,7 +14,21 @@ Het resultaat (`export/ai-werkplek-live.iso`) is een hybride **UEFI + Legacy BIO
 ISO met `zstd`-compressie. Hij gebruikt standaard het lichte `kern`-profiel zodat hij
 vlot opstart en niet te veel werkgeheugen vraagt.
 
-## Op de Ventoy-stick zetten
+## AI Lab: de grafische variant
+
+Met `./scripts/exporteer.sh lab-iso` maak je `export/ai-werkplek-lab.iso`.
+Zet die naast de compacte ISO op dezelfde stick. Kies de lab-ISO voor KDE
+Plasma 6. Je wordt automatisch aangemeld als `deck` met lokale beheerrechten.
+Gebruik een vertrouwde computer en bewaar je werk apart voor je afsluit.
+
+Kies op het bureaublad **Raaf** voor cyaan of **Flux** voor violet.
+In Konsole kan dit ook met `lab-thema raaf` en `lab-thema flux`.
+Open **Werkbank** om de fictieve sensor zonder internet uit te proberen.
+**Handleiding** opent de instructies in Kate. Start **Terminal** voor
+`werkbank-check` of kies **OpenCode** voor de lokale AI-omgeving.
+Een externe AI-dienst heeft een verbinding en een eigen account nodig.
+
+## De consoleversie op de Ventoy-stick zetten
 
 1. Richt een USB-stick in met Ventoy (via `ventoy.net`).
 2. Kopieer `ai-werkplek-live.iso` naar de hoofdmap of naar een map zoals `/ISO/`.

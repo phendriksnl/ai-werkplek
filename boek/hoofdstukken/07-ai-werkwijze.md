@@ -113,3 +113,51 @@ Open de projectmap opnieuw. Laat de agent in drie regels opschrijven wat het
 doel was, welke test slaagde en welke vraag nog open is. Vergelijk dat met
 `docs/BESLUITEN.md`. Als het antwoord alleen uit je geheugen te halen is,
 ontbreekt er iets in het project. Vul dat aan voordat je verder bouwt.
+
+## Een Rust-programma voor de browser
+
+```bash
+nieuw-project --wasm leestijd
+cd ~/projecten/leestijd
+cat WASM.md
+```
+
+Volg in `WASM.md` de route met Nix of Cargo. De functie in `src/lib.rs`
+berekent de leestijd. WebAssembly laat diezelfde berekening in de browser
+draaien. `web/index.html` verzorgt de invoer. Probeer 201 woorden met een
+tempo van 200 per minuut. Je verwacht twee minuten. Verander daarna het
+tempo in nul. Het scherm hoort een ongeldige invoer te melden.
+
+## Een reparatie begeleiden
+
+```bash
+nieuw-project --reparatie proefbank
+cd ~/projecten/proefbank
+cat WERKBANK.md
+werkbank-check
+```
+
+De laatste opdracht toont de versies van `dfu-util` en OpenOCD. De ingebouwde
+gereedschappen staan in beide standaardprofielen. Wie alleen de gereedschappen
+nodig heeft, gebruikt op een Linux-laptop met Nix:
+
+```bash
+nix develop github:phendriksnl/ai-werkplek#werkbank
+```
+
+De computer met de kabel doet de meting. Een AI-sessie op de server kan
+helpen de uitvoer te verklaren. Open op de laptop de
+[seriële lezer](https://ai-werkplek.barfu.nl/werkbank/) en kies eerst
+*Voorbeeld laden*. Eén temperatuur ontbreekt. Vraag de AI een test te maken
+die een ontbrekende meting onderscheidt van nul graden.
+
+Voor een echte proef bepaal je eerst welk protocol de fabrikant beschrijft.
+Web Serial leest seriële tekst. `werkbank-check --dfu` vraagt de lijst van
+USB-DFU-interfaces op. OpenOCD werkt met een passende debugadapter en
+chipconfiguratie. Zelfs verbinden kan een apparaat resetten. Controleer
+vooraf de toestemming en de gevolgen. De versietest opent geen apparaat.
+
+Bewaar je aantekeningen in `prive/werkbon.md`. Die map wordt door Git
+genegeerd. Deel alleen geanonimiseerde metingen en vraag apart toestemming
+voor elke wijziging aan het apparaat. Herhaal de oorspronkelijke proef.
+Documenteer zowel de uitkomst als de onzekerheden.

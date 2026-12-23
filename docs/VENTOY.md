@@ -8,16 +8,36 @@ De `iso`-export van `ai-werkplek` is een hybride **UEFI + Legacy BIOS** live- en
 ./scripts/exporteer.sh iso
 ```
 
-De ISO staat daarna in `export/` (bijv. `ai-werkplek-live-26.05-...-x86_64-linux.iso`).
+De consoleversie staat in `export/ai-werkplek-live.iso`.
+
+## AI Lab met KDE Plasma 6
+
+`./scripts/exporteer.sh lab-iso` maakt `export/ai-werkplek-lab.iso`.
+Beide ISO's passen naast elkaar op een voldoende grote Ventoy-stick.
+Kies voor de grafische versie de lab-ISO. Start bij een VM bij voorkeur
+met 8 GiB RAM en een virtuele grafische adapter.
+
+De live-sessie meldt `deck` automatisch aan met lokaal wachtwoordloos sudo.
+Gebruik de stick alleen op een vertrouwde computer. Sla werk vóór afsluiten
+apart op. De console-instructies verderop gelden voor de compacte ISO.
+
+- **Raaf** (cyaan) en **Flux** (violet): wissel met de bureaubladpictogrammen
+  of `lab-thema raaf` en `lab-thema flux`. Elke aanmelding begint met Raaf.
+- **Terminal** opent Konsole in `~/projecten`. Probeer `werkbank-check`.
+- **Werkbank** opent de lokale seriële lezer in Chromium. Kies eerst de demo.
+  Een virtuele machine ziet een adapter pas na gerichte USB-doorgifte.
+- **Handleiding** opent de werkbankgids en AI-instructies in Kate.
+- **OpenCode** opent de lokale webdienst. Voor externe AI-modellen zijn een
+  netwerkverbinding en eigen toegang nodig.
 
 ## 2. Op de Ventoy-stick zetten
 
 1. Zorg dat je USB-stick is ingericht met [Ventoy](https://www.ventoy.net).
 2. Kopieer de `.iso` naar de hoofdmap (of submap zoals `/ISO/`) van de Ventoy-datapartitie.
 3. Veilig uitwerpen en booten vanaf de USB-stick.
-4. Kies in het Ventoy-menu `ai-werkplek-live-...iso` (**Normal mode** werkt voor zowel UEFI als BIOS).
+4. Kies in het Ventoy-menu `ai-werkplek-live.iso` of `ai-werkplek-lab.iso`. Probeer eerst **Normal mode**.
 
-## 3. Direct gebruiken (Live-modus)
+## 3. Direct gebruiken (consoleversie)
 
 Na het opstarten:
 - Je wordt automatisch ingelogd als gebruiker **`deck`** op `tty1` (met sudo zonder wachtwoord op de live-sessie).

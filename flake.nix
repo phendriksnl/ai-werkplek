@@ -144,6 +144,9 @@
           ];
         };
 
+        lab = self.nixosConfigurations.live.extendModules {
+          modules = [ ./nix/profiles/lab.nix ];
+        };
         live = lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
@@ -159,6 +162,7 @@
       packages.x86_64-linux = {
         nieuw-project = (pakkettenVoor "x86_64-linux").starter;
         iso = self.nixosConfigurations.live.config.system.build.isoImage;
+        lab-iso = self.nixosConfigurations.lab.config.system.build.isoImage;
         proxmox-lxc = self.nixosConfigurations.proxmox-lxc.config.system.build.tarball;
         guest-lxc = self.nixosConfigurations.guest-lxc.config.system.build.tarball;
         vm-qcow2 = self.nixosConfigurations.vm-qcow2.config.system.build.image;
@@ -176,6 +180,13 @@
           dev-shell-default = self.devShells.x86_64-linux.default;
           dev-shell-kern = self.devShells.x86_64-linux.kern;
           home-deck = self.homeConfigurations.deck.activationPackage;
+          werkbank = pkgs.runCommand "controleer-werkbank" {
+            nativeBuildInputs = (pakkettenVoor "x86_64-linux").werkbank;
+          } ''
+            werkbank-check > "$out" 2>&1
+            grep -F 'dfu-util' "$out"
+            grep -F 'Open On-Chip Debugger' "$out"
+          '';
           projectstarter = pkgs.runCommand "test-nieuw-project" {
             nativeBuildInputs = [ self.packages.x86_64-linux.nieuw-project pkgs.git ];
           } ''
@@ -221,6 +232,7 @@
             assert lib.hasInfix "--interface lo" gast.systemd.services.claude-web.serviceConfig.ExecStart;
             pkgs.writeText "gast-controle" "ok";
           eval-exports = pkgs.writeText "eval-exports" (builtins.concatStringsSep "\n" [
+            (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.lab-iso.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.iso.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.proxmox-lxc.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.vm-qcow2.drvPath)

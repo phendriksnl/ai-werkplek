@@ -13,6 +13,7 @@ mkdir -p "$ROOT/site/werkbank"
 install -m644 "$ROOT/voorbeelden/werkbank/"{index.html,WERKBANK.md} "$ROOT/site/werkbank/"
 install -m644 "$demo/index.html" "$demo/leestijd.wasm" "$ROOT/site/leestijd/"
 install -m644 "$ROOT/AGENTS.md" "$ROOT/site/AGENTS.md"
+install -m644 "$ROOT/art/"{Raaf,Flux}.jpg "$ROOT/site/"
 
 echo "==> Uitrollen $ROOT/site/ -> $DOEL"
 rsync -a --delete "$ROOT/site/" "$DOEL"

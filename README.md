@@ -1,5 +1,14 @@
 # ai-werkplek
 
+## AI Lab · KDE Plasma 6
+
+[![Raaf: geometrische vogel en blauwe printbanen](art/Raaf.jpg)](docs/VENTOY.md)
+
+`./scripts/exporteer.sh lab-iso` bouwt een aparte grafische live-ISO.
+Kies **Raaf** of [**Flux**](art/Flux.jpg) op het bureaublad. OpenCode,
+de lokale seriële lezer en de werkbankgids hebben eigen snelkoppelingen.
+Zie [Ventoy en de live-sessie](docs/VENTOY.md) voor de beperkingen.
+
 ## Reparatieproject
 
 ```bash
@@ -83,8 +92,12 @@ Of importeer `self.homeModules.default` / `self.nixosModules.default` in je eige
 ```bash
 ./scripts/exporteer.sh iso           # Bootbare Live/Installer ISO (Ventoy, bouwt zonder KVM)
 ./scripts/exporteer.sh proxmox-lxc   # Proxmox LXC template .tar.xz (bouwt zonder KVM)
+./scripts/exporteer.sh guest-lxc     # Gastcontainer met kernprofiel
 ./scripts/exporteer.sh vm-qcow2      # Universele QCOW2 VM-image (QEMU/libvirt/Proxmox)
 ./scripts/exporteer.sh proxmox-vma   # Proxmox VMA-backup voor `qmrestore`
+./scripts/exporteer.sh lab-iso       # KDE Plasma 6 voor Ventoy
+AI_TCG=1 ./scripts/exporteer.sh all  # Alle zes, ook op een bouwmachine zonder KVM
+(cd export && sha256sum -c SHA256SUMS)
 ```
 
 Zie [docs/HYPERVISOR.md](docs/HYPERVISOR.md) voor importeren in Proxmox VE, QEMU/libvirt en VirtualBox, en [docs/VENTOY.md](docs/VENTOY.md) voor starten vanaf een Ventoy USB-stick.

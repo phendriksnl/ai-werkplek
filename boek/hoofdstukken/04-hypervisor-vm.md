@@ -13,13 +13,22 @@ Gebruik `./scripts/exporteer.sh` met één van de volgende doelen.
 | `proxmox-lxc` | `.tar.xz` | Proxmox LXC | Ja |
 | `guest-lxc` | `.tar.xz` | Gast-LXC | Ja |
 | `iso` | `.iso` | USB of VM | Ja |
-| `vm-qcow2` | `.qcow2` | QEMU, libvirt | Nee |
-| `proxmox-vma` | `.vma.zst` | Proxmox | Nee |
+| `lab-iso` | `.iso` | KDE Plasma 6 | Ja |
+| `vm-qcow2` | `.qcow2` | QEMU, libvirt | Via TCG |
+| `proxmox-vma` | `.vma.zst` | Proxmox | Via TCG |
 
 > **Waarom KVM bij QCOW2 en VMA?** NixOS gebruikt `make-disk-image.nix` met een korte
 > helper-VM om de schijf te partitioneren en te formatteren. Op een desktop of
-> Proxmox-host met `/dev/kvm` gaat dat snel; in een container zonder KVM bouw je wel
-> moeiteloos `iso`, `proxmox-lxc` en `guest-lxc`.
+> Proxmox-host met `/dev/kvm` gaat dat snel. Zonder KVM kan QEMU de processor
+> in software nabootsen met TCG. Dit kost meer tijd.
+
+```bash
+AI_TCG=1 ./scripts/exporteer.sh all
+(cd export && sha256sum -c SHA256SUMS)
+```
+
+De controle vergelijkt de bestanden met de lokale lijst. Test vervolgens
+het opstarten op de beoogde hardware en controleer de aanmelding apart.
 
 ## Proxmox VE: LXC-template importeren
 
