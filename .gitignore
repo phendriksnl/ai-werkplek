@@ -1,0 +1,12 @@
+result
+result-*
+*.iso
+*.qcow2
+*.vma
+*.vma.zst
+*.tar.xz
+*.tar.gz
+export/
+.direnv/
+.DS_Store
+*.swp

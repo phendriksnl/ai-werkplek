@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-werkplek — één Nix-flake voor jouw AI-ontwikkelomgeving</title>
+<meta name="description" content="Concept en architectuur van ai-werkplek: een reproduceerbare AI-werkplek met OpenCode, Claude Code, tuios en dev-tooling als Nix-flake, hypervisor-VM export en Ventoy live-ISO.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='22' rx='5' fill='%230d1520' stroke='%237cc4fa' stroke-width='2'/%3E%3Cpath d='M9 12l4 4-4 4M15 20h8' fill='none' stroke='%238ce99a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b1017;
+    --vlak: #111822;
+    --vlak2: #172130;
+    --rand: #243246;
+    --tekst: #e6edf6;
+    --zacht: #93a4bc;
+    --blauw: #7cc4fa;
+    --groen: #8ce99a;
+    --geel: #ffd479;
+    --paars: #c5a3ff;
+    --rood: #ff8e8e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 20% 0%, #132236 0%, var(--bg) 42%);
+    color: var(--tekst);
+    font: 17px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--blauw); }
+  main { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 16, 23, .9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rand);
+  }
+  header.nav .binnen {
+    max-width: 1060px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .logo {
+    font-weight: 800; letter-spacing: .03em; color: var(--tekst); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .logo span { color: var(--blauw); }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  nav a { color: var(--zacht); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--tekst); }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 48px 0 14px; letter-spacing: -.02em; }
+  h1 em { color: var(--groen); font-style: normal; }
+  h2 { font-size: 28px; margin: 60px 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 18px; margin: 0 0 8px; }
+  .lead { font-size: 20px; color: #c7d4e6; max-width: 780px; margin: 0 0 20px; }
+  .badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 16px 0 8px; }
+  .badge {
+    display: inline-block; font-size: 12.5px; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .b-ok { background: #142a1d; color: var(--groen); border-color: #244c33; }
+  .b-wip { background: #2d2511; color: var(--geel); border-color: #54421b; }
+  .b-plan { background: #221b33; color: var(--paars); border-color: #403160; }
+  .knoppen { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .knop {
+    display: inline-block; padding: 10px 18px; border-radius: 10px;
+    text-decoration: none; font-weight: 600; font-size: 15.5px;
+    border: 1px solid var(--rand); background: var(--vlak2); color: var(--tekst);
+  }
+  .knop.primair { background: var(--blauw); color: #091320; border-color: var(--blauw); }
+  .knop:hover { filter: brightness(1.08); }
+  .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+  .raster-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 18px; }
+  .kaart {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px; padding: 18px;
+  }
+  .kaart p { margin: 0; color: #bdcae0; font-size: 15.5px; }
+  .kaart ul { margin: 10px 0 0; padding-left: 18px; color: #bdcae0; font-size: 15px; }
+  .kaart li { margin: 4px 0; }
+  code {
+    background: var(--vlak2); padding: 2px 6px; border-radius: 5px;
+    font-size: .88em; color: #d6e7ff;
+  }
+  pre {
+    background: #0d141d; border: 1px solid var(--rand); border-radius: 12px;
+    padding: 15px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; color: #d8e5f5;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 16px 0; }
+  th, td { border: 1px solid var(--rand); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--vlak2); color: var(--tekst); }
+  td { color: #bdcae0; }
+  .diagram {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 14px;
+    padding: 16px; margin: 22px 0; overflow-x: auto;
+  }
+  .let {
+    border-left: 4px solid var(--geel); background: #1e190e;
+    padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 20px 0; color: #e9d9b2;
+  }
+  .fasen { counter-reset: f; list-style: none; padding: 0; margin: 18px 0; }
+  .fasen li {
+    background: var(--vlak); border: 1px solid var(--rand); border-radius: 12px;
+    padding: 14px 16px 14px 62px; margin: 10px 0; position: relative;
+  }
+  .fasen li::before {
+    counter-increment: f; content: counter(f);
+    position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--vlak2); border: 1px solid var(--rand);
+    display: grid; place-items: center; font-weight: 800; color: var(--blauw);
+  }
+  .fasen li:first-child::before { content: "0"; color: var(--groen); }
+  .klein { font-size: 14px; color: var(--zacht); }
+  footer {
+    border-top: 1px solid var(--rand); margin-top: 64px; padding-top: 20px;
+    color: var(--zacht); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+</style>
+</head>
+<body>
+<header class="nav"><div class="binnen">
+  <a class="logo" href="#top"><span>&gt;_</span> AI-WERKPLEK</a>
+  <nav>
+    <a href="#idee">Concept</a>
+    <a href="#architectuur">Architectuur</a>
+    <a href="#targets">3 manieren</a>
+    <a href="#stack">Stack</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="https://github.com/phendriksnl/ai-werkplek">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <h1>Eén <em>Nix-flake</em> voor je complete AI-werkplek</h1>
+  <p class="lead">
+    Alle AI-coding-agents, terminal-multiplexers, web-UI's, build-caches en dev-tools in één reproduceerbaar project.
+    Te starten als <b>Home Manager-laag</b>, als <b>hypervisor-VM / LXC</b> of direct vanaf een <b>Ventoy USB-stick</b>.
+  </p>
+
+  <div class="badges">
+    <span class="badge b-ok">Flake + modules klaar</span>
+    <span class="badge b-wip">Exports: ISO / LXC / QCOW2 / VMA</span>
+    <span class="badge b-plan">Concept in opbouw</span>
+  </div>
+
+  <div class="knoppen">
+    <a class="knop primair" href="#targets">Bekijk de exports</a>
+    <a class="knop" href="https://github.com/phendriksnl/ai-werkplek">Repo: phendriksnl/ai-werkplek</a>
+    <a class="knop" href="#snelstart">Snelstart</a>
+  </div>
+
+  <section id="idee">
+    <h2>Waarom dit project?</h2>
+    <p>
+      De huidige werkplek (CT 126 op <code>slachtedyk</code>) is in de praktijk gegroeid tot een heel fijne setup:
+      <b>OpenCode 2</b> in de browser en terminal, <b>Claude Code</b>, <b>tuios</b> met persistente sessies via <b>ttyd</b>,
+      snelle Nix- en Rust-builds met <code>sccache</code>, automatische projectregistratie en Syncthing.
+    </p>
+    <p>
+      <b>ai-werkplek</b> trekt die complete setup uit de losse scripts naar één schoon, herbruikbaar Nix-project — zonder
+      geheimen in git. Daardoor draai je dezelfde werkplek moeiteloos opnieuw op een verse VM, een tweede laptop,
+      voor een teamgenoot of vanaf een USB-stick.
+    </p>
+    <div class="raster">
+      <div class="kaart"><h3>♻️ Reproduceerbaar</h3><p>Eén <code>flake.nix</code> en <code>flake.lock</code> bepalen elke tool, service, timer en build-optimalisatie.</p></div>
+      <div class="kaart"><h3>🌐 Browser &amp; SSH samen</h3><p><code>opencode2 serve --service</code> en <code>ttyd → tuios</code> delen dezelfde live sessies op poort 4096 en 7681.</p></div>
+      <div class="kaart"><h3>🔒 Geheimen apart</h3><p>Geen API-sleutels of wachtwoorden in git. Reverse proxy, SSO (Kanidm) en CORS blijven los koppelbaar.</p></div>
+      <div class="kaart"><h3>🚀 Klaar voor export</h3><p>Direct vanuit standaard <code>nixpkgs</code> te exporteren naar Ventoy ISO, Proxmox LXC, QCOW2 en VMA.</p></div>
+    </div>
+  </section>
+
+  <section id="architectuur">
+    <h2>Architectuur</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 960 320" width="100%" role="img" aria-label="Architectuur van ai-werkplek: één Nix-flake die exporteert naar bestaande Linux, hypervisor VM/LXC en Ventoy Live ISO">
+        <defs>
+          <marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7cc4fa"/>
+          </marker>
+        </defs>
+        <!-- Boven: Flake -->
+        <rect x="255" y="18" width="450" height="92" rx="14" fill="#172438" stroke="#7cc4fa" stroke-width="2"/>
+        <text x="480" y="50" text-anchor="middle" fill="#e6edf6" font-size="19" font-weight="700">ai-werkplek (flake.nix)</text>
+        <text x="480" y="75" text-anchor="middle" fill="#93a4bc" font-size="14">nix/packages.nix · homeModules.default · nixosModules.default</text>
+        <text x="480" y="95" text-anchor="middle" fill="#8ce99a" font-size="13">profielen: kern (licht) &amp; volledig (compilers, LSP, sccache)</text>
+
+        <!-- Pijlen -->
+        <path d="M 330 110 L 165 162" stroke="#7cc4fa" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
+        <path d="M 480 110 L 480 162" stroke="#7cc4fa" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
+        <path d="M 630 110 L 795 162" stroke="#7cc4fa" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
+
+        <!-- Links: Bestaande host -->
+        <rect x="25" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
+        <text x="165" y="198" text-anchor="middle" fill="#8ce99a" font-size="16" font-weight="700">1. Bestaande Linux + Nix</text>
+        <text x="165" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">nix develop (.#kern / default)</text>
+        <text x="165" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">home-manager switch --flake</text>
+        <text x="165" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Zoals CT 126 (Debian 13 + Nix)</text>
+
+        <!-- Midden: Hypervisor -->
+        <rect x="340" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
+        <text x="480" y="198" text-anchor="middle" fill="#7cc4fa" font-size="16" font-weight="700">2. Hypervisor VM / LXC</text>
+        <text x="480" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">proxmox-vma (qmrestore)</text>
+        <text x="480" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">vm-qcow2 (QEMU / libvirt / PVE)</text>
+        <text x="480" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">proxmox-lxc (.tar.xz template)</text>
+
+        <!-- Rechts: Ventoy -->
+        <rect x="655" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
+        <text x="795" y="198" text-anchor="middle" fill="#ffd479" font-size="16" font-weight="700">3. Ventoy Live / Installer ISO</text>
+        <text x="795" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">Hybride UEFI + Legacy BIOS</text>
+        <text x="795" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">Auto-login + NetworkManager</text>
+        <text x="795" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Kopiëren naar USB &amp; direct booten</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="targets">
+    <h2>Drie manieren om te draaien</h2>
+    <div class="raster-3">
+      <div class="kaart">
+        <h3>Nix-flake / Home Manager</h3>
+        <p>Ideaal bovenop Debian, Ubuntu, Fedora of NixOS:</p>
+        <ul>
+          <li><code>nix develop</code> voor een tijdelijke shell</li>
+          <li><code>home-manager switch --flake .#deck</code></li>
+          <li>Inclusief <code>sccache</code>, <code>direnv</code>, bash-aliases en opschoontimer</li>
+        </ul>
+      </div>
+      <div class="kaart">
+        <h3>Hypervisor-exports</h3>
+        <p>Volledige NixOS-machines klaar voor productie of test:</p>
+        <ul>
+          <li><code>.#proxmox-vma</code> — VMA met cloud-init voor <code>qmrestore</code></li>
+          <li><code>.#vm-qcow2</code> — universeel voor QEMU, libvirt &amp; Proxmox</li>
+          <li><code>.#proxmox-lxc</code> — lichte <code>.tar.xz</code> template zonder KVM-bouw</li>
+        </ul>
+      </div>
+      <div class="kaart">
+        <h3>Ventoy Live / Installer ISO</h3>
+        <p>Draagbare werkplek op elke x86_64-pc of laptop:</p>
+        <ul>
+          <li><code>.#iso</code> — UEFI + BIOS hybride ISO (<code>zstd</code>)</li>
+          <li>Direct <code>nmtui</code>, <code>opencode</code>, <code>claude</code> en <code>tuios</code></li>
+          <li>Ook bruikbaar om NixOS blijvend op schijf te zetten</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="snelstart">
+    <h2>Snelstart</h2>
+    <pre><code># 1. Project klonen
+git clone https://github.com/phendriksnl/ai-werkplek.git
+cd ai-werkplek
+
+# 2. Direct uitproberen in je huidige shell
+nix develop                # volledig profiel
+nix develop .#kern         # lichtgewicht (AI + CLI)
+
+# 3. Export bouwen voor Ventoy of hypervisor
+./scripts/exporteer.sh iso           # Ventoy Live ISO (zonder KVM)
+./scripts/exporteer.sh proxmox-lxc   # Proxmox LXC tarball (zonder KVM)
+./scripts/exporteer.sh vm-qcow2      # Universele QCOW2 VM (QEMU/libvirt/PVE)
+./scripts/exporteer.sh proxmox-vma   # Proxmox VMA backup (qmrestore)
+
+# 4. QCOW2 lokaal testen in QEMU/KVM
+./scripts/vm-test-lokaal.sh</code></pre>
+    <div class="let">
+      <b>KVM-tip:</b> in een LXC-container zonder <code>/dev/kvm</code> bouwen <code>iso</code>, <code>proxmox-lxc</code> en
+      alle evaluatiechecks direct. Voor <code>vm-qcow2</code> en <code>proxmox-vma</code> is een machine met KVM (desktop of Proxmox-node) het snelst.
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Wat zit er in de werkplek?</h2>
+    <table>
+      <thead>
+        <tr><th>Categorie</th><th>Onderdelen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>AI-agents</b></td><td><code>opencode2</code> (via <code>numtide/llm-agents.nix</code>), <code>opencode</code>, <code>claude-code</code>, <code>codex</code>, <code>gemini-cli</code></td></tr>
+        <tr><td><b>Web &amp; multiplexer</b></td><td><code>opencode-web.service</code> (poort 4096), <code>ttyd</code> + <code>tuios</code> sessie <code>main</code> (poort 7681), <code>opencode-projecten</code> timer</td></tr>
+        <tr><td><b>Ontwikkeltools &amp; LSP</b></td><td>Rust (<code>rustup</code>, <code>sccache</code>, <code>cargo-sweep</code>, <code>cargo-zigbuild</code>), Node 22, Bun, Python/<code>uv</code>, Zig, GCC, <code>pyright</code>, <code>gopls</code>, <code>typescript-language-server</code>, <code>clang-tools</code>, <code>esptool</code></td></tr>
+        <tr><td><b>Dagelijkse CLI</b></td><td><code>git</code>, <code>gh</code>, <code>gitleaks</code>, <code>ripgrep</code>, <code>fd</code>, <code>fzf</code>, <code>bat</code>, <code>eza</code>, <code>delta</code>, <code>lazygit</code>, <code>btop</code>, <code>zoxide</code>, <code>jq</code>, <code>yq-go</code>, <code>direnv</code>, <code>shellcheck</code>, <code>ast-grep</code>, <code>syncthing</code></td></tr>
+        <tr><td><b>Tuning &amp; beveiliging</b></td><td>Nix <code>max-jobs=auto</code>, <code>nix-community</code> cache, <code>auto-optimise-store</code>, SSH alleen op sleutel, configureerbare firewall-bron-IP's</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <ol class="fasen">
+      <li><b>Inventarisatie van CT 126</b> <span class="badge b-ok">klaar</span><br><span class="klein">Alle pakketten, systemd-units, Nix-tuning, sccache en projectregistratie in kaart gebracht.</span></li>
+      <li><b>Nix-flake &amp; modules</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>flake.nix</code>, <code>homeModules.default</code>, <code>nixosModules.default</code> en <code>devShells</code>.</span></li>
+      <li><b>Exports voor hypervisor &amp; Ventoy</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>iso</code>, <code>proxmox-lxc</code>, <code>vm-qcow2</code>, <code>proxmox-vma</code> en <code>scripts/exporteer.sh</code>.</span></li>
+      <li><b>Multi-user isolatie &amp; reverse-proxy sjablonen</b> <span class="badge b-plan">gepland</span><br><span class="klein">Optionele Caddy/Kanidm/oauth2-proxy configs en afgeschermde gastgebruikers (zoals het Ian-model).</span></li>
+      <li><b>CI &amp; GitHub Releases</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatische checks en periodieke builds van ISO / LXC / QCOW2 als release-artefacten.</span></li>
+      <li><b>Ventoy-persistentie</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatisch aankoppelen van een persistente datapartitie voor projecten en configs.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>ai-werkplek · Conceptsite (<code>noindex</code>)</span>
+    <span><a href="https://github.com/phendriksnl/ai-werkplek">github.com/phendriksnl/ai-werkplek</a> · MIT-licentie</span>
+  </footer>
+</main>
+</body>
+</html>
