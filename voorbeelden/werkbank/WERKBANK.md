@@ -11,7 +11,7 @@
 
 De AI op de server kan code bouwen, voorbeelden analyseren en tests schrijven.
 De browser op de computer met de kabel leest de poort. Open daar
-[de werkbank](https://ai-werkplek.barfu.nl/werkbank/) in Chrome of Edge
+[de werkbank](https://nextlab.barfu.nl/werkbank/) in Chrome of Edge
 op een desktop. De pagina heeft geen account nodig. Ze verstuurt geen meetdata.
 Voor eigen aanpassingen op je laptop: kopieer `index.html` naar een lege map
 en `WERKBANK.md` naar die map. Draai daar `python3 -m http.server 8080 --bind 127.0.0.1`. Open

@@ -147,7 +147,7 @@ nix develop github:phendriksnl/nextlab#werkbank
 
 De computer met de kabel doet de meting. Een AI-sessie op de server kan
 helpen de uitvoer te verklaren. Open op de laptop de
-[seriële lezer](https://ai-werkplek.barfu.nl/werkbank/) en kies eerst
+[seriële lezer](https://nextlab.barfu.nl/werkbank/) en kies eerst
 *Voorbeeld laden*. Eén temperatuur ontbreekt. Vraag de AI een test te maken
 die een ontbrekende meting onderscheidt van nul graden.
 

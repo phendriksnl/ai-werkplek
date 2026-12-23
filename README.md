@@ -26,7 +26,7 @@ nieuw-project --reparatie proefbank
 werkbank-check
 ```
 
-[Werkbankgids](voorbeelden/werkbank/WERKBANK.md) · [Seriële lezer met demo](https://ai-werkplek.barfu.nl/werkbank/).
+[Werkbankgids](voorbeelden/werkbank/WERKBANK.md) · [Seriële lezer met demo](https://nextlab.barfu.nl/werkbank/).
 Gebruik de tools lokaal op de Linux-machine met de kabel. De standaardcontrole
 toont de versies van dfu-util en OpenOCD. Alleen `werkbank-check --dfu` vraagt
 de DFU-lijst op. Er is geen automatische reset of firmware-upload.
@@ -45,7 +45,7 @@ cat WASM.md
 
 [Bekijk het complete Rust/Wasm-voorbeeld](voorbeelden/leestijd/WASM.md).
 
-[Het Werkplekboek (PDF)](https://ai-werkplek.barfu.nl/boek/werkplekboek.pdf) ·
+[Het Werkplekboek (PDF)](https://nextlab.barfu.nl/boek/werkplekboek.pdf) ·
 [Hoe ik AI gebruik](docs/AI-WERKWIJZE.md) · [Gastwerkplek](docs/GASTWERKPLEK.md)
 
 ```bash
@@ -68,7 +68,7 @@ Eén bron van waarheid om dezelfde werkplek op te zetten als:
 2. **Hypervisor-VM of LXC-container** (Proxmox VMA, universele QCOW2 voor QEMU/libvirt/Proxmox, of Proxmox LXC tarball).
 3. **Bootbare Live/Installer ISO voor Ventoy** (UEFI + Legacy BIOS, direct vanaf USB te starten).
 
-- **Conceptsite:** https://ai-werkplek.barfu.nl
+- **Conceptsite:** https://nextlab.barfu.nl
 - **Documentatie:** [docs/CONCEPT.md](docs/CONCEPT.md) · [docs/HYPERVISOR.md](docs/HYPERVISOR.md) · [docs/VENTOY.md](docs/VENTOY.md)
 
 ## Wat zit erin?
@@ -123,7 +123,7 @@ nix/profiles/                vm, proxmox-vma, qcow2, proxmox-lxc, live-iso
 nix/scripts/                 opencode-projecten en werkplek-opruimen
 scripts/                     exporteer.sh, vm-test-lokaal.sh, deploy-site.sh
 docs/                        Concept, Hypervisor-gids, Ventoy-gids
-site/                        Statische conceptsite (ai-werkplek.barfu.nl)
+site/                        Statische conceptsite (nextlab.barfu.nl)
 ```
 
 ## Controles draaien

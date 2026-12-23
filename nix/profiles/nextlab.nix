@@ -71,7 +71,7 @@ in
     "xdg/kcm-about-distrorc".text = ''
       [General]
       LogoPath=${logo}
-      Website=https://ai-werkplek.barfu.nl
+      Website=https://nextlab.barfu.nl
       Variant=Live Desktop (KDE Plasma 6)
     '';
     "pixmaps/nextlab-logo.svg".source = logo;

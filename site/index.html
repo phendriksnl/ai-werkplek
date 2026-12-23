@@ -3,28 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai-werkplek — één Nix-flake voor jouw AI-ontwikkelomgeving</title>
-<meta name="description" content="Concept en architectuur van ai-werkplek: een reproduceerbare AI-werkplek met OpenCode, Claude Code, tuios en dev-tooling als Nix-flake, hypervisor-VM export en Ventoy live-ISO.">
+<title>NextLAB — NixOS AI-lab-distributie &amp; bouwomgeving</title>
+<meta name="description" content="NextLAB: een reproduceerbare NixOS AI-lab- en bouwdistributie met KDE Plasma 6, OpenCode, Claude Code, Rust/Wasm-voorbeelden, reparatiewerkbank, hypervisor-exports en Ventoy live-ISO.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='22' rx='5' fill='%230d1520' stroke='%237cc4fa' stroke-width='2'/%3E%3Cpath d='M9 12l4 4-4 4M15 20h8' fill='none' stroke='%238ce99a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/nextlab-logo.svg">
 <style>
   :root {
-    --bg: #0b1017;
-    --vlak: #111822;
-    --vlak2: #172130;
-    --rand: #243246;
-    --tekst: #e6edf6;
-    --zacht: #93a4bc;
-    --blauw: #7cc4fa;
+    --bg: #070d16;
+    --vlak: #0f1723;
+    --vlak2: #162131;
+    --rand: #233349;
+    --tekst: #e8eff8;
+    --zacht: #93a7c2;
+    --blauw: #14e7fd;
     --groen: #8ce99a;
     --geel: #ffd479;
-    --paars: #c5a3ff;
-    --rood: #ff8e8e;
+    --paars: #bf88ff;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: radial-gradient(circle at 20% 0%, #132236 0%, var(--bg) 42%);
+    background: radial-gradient(circle at 20% 0%, #10253a 0%, var(--bg) 42%);
     color: var(--tekst);
     font: 17px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
@@ -32,7 +31,7 @@
   main { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
   header.nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 16, 23, .9);
+    background: rgba(7, 13, 22, .9);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rand);
   }
@@ -41,15 +40,16 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
   .logo {
-    font-weight: 800; letter-spacing: .03em; color: var(--tekst); text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 800; letter-spacing: .04em; color: var(--tekst); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
   }
+  .logo img { width: 24px; height: 24px; border-radius: 5px; }
   .logo span { color: var(--blauw); }
   nav { display: flex; gap: 14px; flex-wrap: wrap; }
   nav a { color: var(--zacht); text-decoration: none; font-size: 15px; }
   nav a:hover { color: var(--tekst); }
   h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 48px 0 14px; letter-spacing: -.02em; }
-  h1 em { color: var(--groen); font-style: normal; }
+  h1 em { color: var(--blauw); font-style: normal; }
   h2 { font-size: 28px; margin: 60px 0 12px; letter-spacing: -.01em; }
   h3 { font-size: 18px; margin: 0 0 8px; }
   .lead { font-size: 20px; color: #c7d4e6; max-width: 780px; margin: 0 0 20px; }
@@ -67,7 +67,7 @@
     text-decoration: none; font-weight: 600; font-size: 15.5px;
     border: 1px solid var(--rand); background: var(--vlak2); color: var(--tekst);
   }
-  .knop.primair { background: var(--blauw); color: #091320; border-color: var(--blauw); }
+  .knop.primair { background: var(--blauw); color: #06131c; border-color: var(--blauw); }
   .knop:hover { filter: brightness(1.08); }
   .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
   .raster-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 18px; }
@@ -77,12 +77,14 @@
   .kaart p { margin: 0; color: #bdcae0; font-size: 15.5px; }
   .kaart ul { margin: 10px 0 0; padding-left: 18px; color: #bdcae0; font-size: 15px; }
   .kaart li { margin: 4px 0; }
+  .galerij { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
+  .galerij img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--rand); }
   code {
     background: var(--vlak2); padding: 2px 6px; border-radius: 5px;
     font-size: .88em; color: #d6e7ff;
   }
   pre {
-    background: #0d141d; border: 1px solid var(--rand); border-radius: 12px;
+    background: #0b121c; border: 1px solid var(--rand); border-radius: 12px;
     padding: 15px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; color: #d8e5f5;
   }
   table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 16px 0; }
@@ -118,98 +120,117 @@
 </head>
 <body>
 <header class="nav"><div class="binnen">
-  <a class="logo" href="#top"><span>&gt;_</span> AI-WERKPLEK</a>
+  <a class="logo" href="#top"><img src="/nextlab-logo.svg" alt="NextLAB logo"> Next<span>LAB</span></a>
   <nav>
     <a href="#idee">Concept</a>
+    <a href="#desktop">NextLAB Desktop</a>
     <a href="#architectuur">Architectuur</a>
     <a href="#targets">3 manieren</a>
-    <a href="#stack">Stack</a>
+    <a href="#snelstart">Snelstart</a>
     <a href="#roadmap">Roadmap</a>
     <a href="https://github.com/phendriksnl/nextlab">GitHub</a>
   </nav>
 </div></header>
 
 <main id="top">
-  <h1>Eén <em>Nix-flake</em> voor je complete AI-werkplek</h1>
+  <h1><em>NextLAB</em>: één NixOS-distributie voor je AI-lab</h1>
   <p class="lead">
-    Alle AI-coding-agents, terminal-multiplexers, web-UI's, build-caches en dev-tools in één reproduceerbaar project.
-    Te starten als <b>Home Manager-laag</b>, als <b>hypervisor-VM / LXC</b> of direct vanaf een <b>Ventoy USB-stick</b>.
+    Alle AI-coding-agents, KDE Plasma 6 live-desktop, reparatiewerkbank, Rust/WebAssembly-voorbeelden,
+    build-caches en dev-tools in één reproduceerbaar project.
+    Te starten als <b>Home Manager-laag</b>, als <b>Proxmox VM / LXC</b> of direct vanaf een <b>Ventoy USB-stick</b>.
   </p>
 
   <div class="badges">
-    <span class="badge b-ok">Flake + modules klaar</span>
-    <span class="badge b-wip">Exports: ISO / LXC / QCOW2 / VMA</span>
-    <span class="badge b-plan">Concept in opbouw</span>
+    <span class="badge b-ok">Hostname &amp; gebruiker: nextlab</span>
+    <span class="badge b-ok">GitHub: phendriksnl/nextlab</span>
+    <span class="badge b-wip">ISO / LXC / QCOW2 / VMA</span>
+    <span class="badge b-plan">Actief in ontwikkeling</span>
   </div>
 
   <div class="knoppen">
     <a class="knop primair" href="/boek/werkplekboek.pdf">Het Werkplekboek · PDF</a>
-    <a class="knop" href="https://github.com/phendriksnl/nextlab/blob/main/docs/AI-WERKWIJZE.md">Hoe ik AI gebruik</a>
-    <a class="knop primair" href="#targets">Bekijk de exports</a>
+    <a class="knop" href="/AGENTS.md" download>Download AGENTS.md</a>
+    <a class="knop primair" href="#snelstart">Snelstart</a>
     <a class="knop" href="https://github.com/phendriksnl/nextlab">Repo: phendriksnl/nextlab</a>
-    <a class="knop" href="#snelstart">Snelstart</a>
+    <a class="knop" href="https://vonkbrug.barfu.nl/">Vonkbrug (remote hulp)</a>
   </div>
 
   <section id="idee">
-    <h2>Waarom dit project?</h2>
+    <h2>Van losse server naar NextLAB</h2>
     <p>
-      De eerste werkplek groeide op een vaste Linux-server:
-      <b>OpenCode 2</b> in de browser en terminal, <b>Claude Code</b>, <b>tuios</b> met persistente sessies via <b>ttyd</b>,
-      snelle Nix- en Rust-builds met <code>sccache</code>, automatische projectregistratie en Syncthing.
+      Wat begon als <code>ai-werkplek</code> op één Linux-server groeide uit tot <b>NextLAB</b>: een eigen,
+      reproduceerbare NixOS-distributie met <b>OpenCode 2</b> in browser en terminal, <b>Claude Code</b>,
+      <b>tuios</b> via <b>ttyd</b>, snelle Rust- en Nix-builds met <code>sccache</code>, een digitale
+      reparatiewerkbank en kant-en-klare <b>AGENTS.md</b>-instructies.
     </p>
     <p>
-      <b>ai-werkplek</b> trekt die complete setup uit de losse scripts naar één schoon, herbruikbaar Nix-project — zonder
-      geheimen in git. Daardoor draai je dezelfde werkplek moeiteloos opnieuw op een verse VM, een tweede laptop,
-      voor een teamgenoot of vanaf een USB-stick.
+      Alle VM- en live-images gebruiken standaard hostname <code>nextlab</code> en gebruiker <code>nextlab</code>.
+      De gast-LXC houdt bewust een eigen afgeschermd <code>gast</code>-account. Geheimen, API-sleutels en
+      privétoegangsgegevens staan nooit in git.
     </p>
     <div class="raster">
-      <div class="kaart"><h3>♻️ Reproduceerbaar</h3><p>Eén <code>flake.nix</code> en <code>flake.lock</code> bepalen elke tool, service, timer en build-optimalisatie.</p></div>
+      <div class="kaart"><h3>♻️ Reproduceerbaar</h3><p>Eén <code>flake.nix</code> en <code>flake.lock</code> leggen elke tool, service, timer en KDE-instelling vast.</p></div>
       <div class="kaart"><h3>🌐 Browser &amp; SSH samen</h3><p><code>opencode2 serve --service</code> en <code>ttyd → tuios</code> delen dezelfde live sessies op poort 4096 en 7681.</p></div>
-      <div class="kaart"><h3>🔒 Geheimen apart</h3><p>Geen API-sleutels of wachtwoorden in git. Reverse proxy, SSO (Kanidm) en CORS blijven los koppelbaar.</p></div>
-      <div class="kaart"><h3>🚀 Klaar voor export</h3><p>Direct vanuit standaard <code>nixpkgs</code> te exporteren naar Ventoy ISO, Proxmox LXC, QCOW2 en VMA.</p></div>
+      <div class="kaart"><h3>🔧 Klaar voor de werkbank</h3><p>Web Serial in de browser, plus lokale tools als <code>dfu-util</code>, <code>openocd</code> en <code>esptool</code>.</p></div>
+      <div class="kaart"><h3>🚀 Zes exportformaten</h3><p>Direct vanuit standaard <code>nixpkgs</code> naar NextLAB Desktop ISO, Lab ISO, console-ISO, LXC, gast-LXC, QCOW2 en VMA.</p></div>
     </div>
+  </section>
+
+  <section id="desktop">
+    <h2>NextLAB Desktop · KDE Plasma 6</h2>
+    <p>
+      De grafische Ventoy-editie (<code>nextlab-iso</code>) heeft een eigen <b>/etc/os-release</b>-identiteit,
+      BIOS- en UEFI-bootsplashes, donkere BreezeDark-theming en wisselbare 4K-achtergronden via
+      <code>nextlab-thema nextlab|raaf|flux</code>. Op het bureaublad staan directe snelkoppelingen voor
+      OpenCode, Konsole, de reparatiewerkbank en handleidingen.
+    </p>
+    <div class="galerij">
+      <a href="/NextLAB.jpg"><img src="/NextLAB.jpg" alt="NextLAB · standaard 4K desktopachtergrond" loading="lazy"></a>
+      <a href="/Raaf.jpg"><img src="/Raaf.jpg" alt="Raaf · blauwe origami-vogel met printbanen" loading="lazy"></a>
+      <a href="/Flux.jpg"><img src="/Flux.jpg" alt="Flux · violette microprocessor" loading="lazy"></a>
+    </div>
+    <pre>./scripts/exporteer.sh nextlab-iso</pre>
+    <p class="klein">
+      <a href="https://github.com/phendriksnl/nextlab/blob/main/docs/VENTOY.md">Bouwen en starten via Ventoy</a> ·
+      Automatische lokale aanmelding als <code>nextlab</code> op <code>nextlab</code> met lokaal sudo. Sla werk vóór afsluiten apart op.
+    </p>
   </section>
 
   <section id="architectuur">
     <h2>Architectuur</h2>
     <div class="diagram">
-      <svg viewBox="0 0 960 320" width="100%" role="img" aria-label="Architectuur van ai-werkplek: één Nix-flake die exporteert naar bestaande Linux, hypervisor VM/LXC en Ventoy Live ISO">
+      <svg viewBox="0 0 960 320" width="100%" role="img" aria-label="Architectuur van NextLAB: één Nix-flake die exporteert naar bestaande Linux, hypervisor VM/LXC en Ventoy Live ISO">
         <defs>
           <marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7cc4fa"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#14e7fd"/>
           </marker>
         </defs>
-        <!-- Boven: Flake -->
-        <rect x="255" y="18" width="450" height="92" rx="14" fill="#172438" stroke="#7cc4fa" stroke-width="2"/>
-        <text x="480" y="50" text-anchor="middle" fill="#e6edf6" font-size="19" font-weight="700">ai-werkplek (flake.nix)</text>
-        <text x="480" y="75" text-anchor="middle" fill="#93a4bc" font-size="14">nix/packages.nix · homeModules.default · nixosModules.default</text>
+        <rect x="255" y="18" width="450" height="92" rx="14" fill="#162131" stroke="#14e7fd" stroke-width="2"/>
+        <text x="480" y="50" text-anchor="middle" fill="#e8eff8" font-size="19" font-weight="700">NextLAB (phendriksnl/nextlab)</text>
+        <text x="480" y="75" text-anchor="middle" fill="#93a7c2" font-size="14">nix/packages.nix · homeModules.default · nixosModules.default</text>
         <text x="480" y="95" text-anchor="middle" fill="#8ce99a" font-size="13">profielen: kern (licht) &amp; volledig (compilers, LSP, sccache)</text>
 
-        <!-- Pijlen -->
-        <path d="M 330 110 L 165 162" stroke="#7cc4fa" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
-        <path d="M 480 110 L 480 162" stroke="#7cc4fa" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
-        <path d="M 630 110 L 795 162" stroke="#7cc4fa" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
+        <path d="M 330 110 L 165 162" stroke="#14e7fd" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
+        <path d="M 480 110 L 480 162" stroke="#14e7fd" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
+        <path d="M 630 110 L 795 162" stroke="#14e7fd" stroke-width="2" fill="none" marker-end="url(#pijl)"/>
 
-        <!-- Links: Bestaande host -->
-        <rect x="25" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
+        <rect x="25" y="168" width="280" height="128" rx="12" fill="#0f1723" stroke="#233349" stroke-width="1.5"/>
         <text x="165" y="198" text-anchor="middle" fill="#8ce99a" font-size="16" font-weight="700">1. Bestaande Linux + Nix</text>
         <text x="165" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">nix develop (.#kern / default)</text>
         <text x="165" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">home-manager switch --flake</text>
-        <text x="165" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Debian 13 + Nix</text>
+        <text x="165" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Debian, Ubuntu, Fedora of NixOS</text>
 
-        <!-- Midden: Hypervisor -->
-        <rect x="340" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
-        <text x="480" y="198" text-anchor="middle" fill="#7cc4fa" font-size="16" font-weight="700">2. Hypervisor VM / LXC</text>
+        <rect x="340" y="168" width="280" height="128" rx="12" fill="#0f1723" stroke="#233349" stroke-width="1.5"/>
+        <text x="480" y="198" text-anchor="middle" fill="#14e7fd" font-size="16" font-weight="700">2. Hypervisor VM / LXC</text>
         <text x="480" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">proxmox-vma (qmrestore)</text>
         <text x="480" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">vm-qcow2 (QEMU / libvirt / PVE)</text>
-        <text x="480" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">proxmox-lxc (.tar.xz template)</text>
+        <text x="480" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">proxmox-lxc &amp; guest-lxc (.tar.xz)</text>
 
-        <!-- Rechts: Ventoy -->
-        <rect x="655" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
-        <text x="795" y="198" text-anchor="middle" fill="#ffd479" font-size="16" font-weight="700">3. Ventoy Live / Installer ISO</text>
-        <text x="795" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">Hybride UEFI + Legacy BIOS</text>
-        <text x="795" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">Auto-login + NetworkManager</text>
-        <text x="795" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Kopiëren naar USB &amp; direct booten</text>
+        <rect x="655" y="168" width="280" height="128" rx="12" fill="#0f1723" stroke="#233349" stroke-width="1.5"/>
+        <text x="795" y="198" text-anchor="middle" fill="#ffd479" font-size="16" font-weight="700">3. Ventoy Live ISO's</text>
+        <text x="795" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">nextlab-iso (Plasma 6 + theming)</text>
+        <text x="795" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">iso (compacte console-editie)</text>
+        <text x="795" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">UEFI + Legacy BIOS · gebruiker nextlab</text>
       </svg>
     </div>
   </section>
@@ -219,7 +240,7 @@
     <div class="raster-3">
       <div class="kaart">
         <h3>Nix-flake / Home Manager</h3>
-        <p>Ideaal bovenop Debian, Ubuntu, Fedora of NixOS:</p>
+        <p>Bovenop je bestaande Linux-installatie:</p>
         <ul>
           <li><code>nix develop</code> voor een tijdelijke shell</li>
           <li><code>home-manager switch --flake .#deck</code></li>
@@ -228,21 +249,20 @@
       </div>
       <div class="kaart">
         <h3>Hypervisor-exports</h3>
-        <p>Volledige NixOS-machines klaar voor productie of test:</p>
+        <p>Volledige NixOS-machines klaar voor Proxmox of QEMU:</p>
         <ul>
-          <li><code>.#proxmox-vma</code> — VMA met cloud-init voor <code>qmrestore</code></li>
+          <li><code>.#proxmox-vma</code> — VMA met cloud-init (<code>vzdump-qemu-nextlab</code>)</li>
           <li><code>.#vm-qcow2</code> — universeel voor QEMU, libvirt &amp; Proxmox</li>
-          <li><code>.#proxmox-lxc</code> — lichte <code>.tar.xz</code> template zonder KVM-bouw</li>
+          <li><code>.#proxmox-lxc</code> &amp; <code>.#guest-lxc</code> — lichte <code>.tar.xz</code> templates</li>
         </ul>
       </div>
       <div class="kaart">
         <h3>Ventoy Live / Installer ISO</h3>
         <p>Draagbare werkplek op elke x86_64-pc of laptop:</p>
         <ul>
-          <li><code>.#iso</code> — UEFI + BIOS hybride ISO (<code>zstd</code>)</li>
+          <li><code>.#nextlab-iso</code> — NextLAB Desktop (Plasma 6, logo &amp; splashes)</li>
           <li><code>.#lab-iso</code> — KDE Plasma 6 met Raaf en Flux</li>
-          <li>Direct <code>nmtui</code>, <code>opencode</code>, <code>claude</code> en <code>tuios</code></li>
-          <li>Ook bruikbaar om NixOS blijvend op schijf te zetten</li>
+          <li><code>.#iso</code> — compacte console-ISO (<code>zstd</code>)</li>
         </ul>
       </div>
     </div>
@@ -250,27 +270,32 @@
 
   <section id="snelstart">
     <h2>Snelstart</h2>
-    <h3>AI Lab · KDE Plasma 6 op je Ventoy-stick</h3>
-    <p>Start met de blauwe Raaf of kies het violette Flux. Beide 4K-achtergronden
-    horen bij de donkere desktop met snelkoppelingen voor OpenCode, Konsole, de werkbank en de handleiding.</p>
-    <div style="display:flex;gap:1rem">
-      <a href="Raaf.jpg"><img src="Raaf.jpg" width="100%" alt="Raaf · blauwe vogel met printbanen" loading="lazy"></a>
-      <a href="Flux.jpg"><img src="Flux.jpg" width="100%" alt="Flux · violette chip" loading="lazy"></a>
-    </div>
-    <pre>./scripts/exporteer.sh lab-iso</pre>
-    <p><a href="https://github.com/phendriksnl/nextlab/blob/main/docs/VENTOY.md">Bouwen en starten via Ventoy</a> · Automatische lokale aanmelding met beheerrechten. Sla je werk vóór afsluiten apart op.</p>
+
     <h3>Repareren aan de werkbank</h3>
-    <p>Hulp nodig op een tweede computer? <a href="https://vonkbrug.barfu.nl/">Vonkbrug</a> is een apart Linux-proefproject voor lokale hulp via Zenoh, SSH en schermdeling. Het zit nog niet in de ISO.</p>
-    <p>Begin met een fictieve sensor. Kies daarna op je eigen laptop een seriële poort en bespreek één meting tegelijk met de AI. Voor USB-DFU en debugadapters zijn er aparte lokale tools.</p>
-    <div class="knoppen"><a class="knop primair" href="/werkbank/">Open de seriële lezer</a>
-    <a class="knop" href="https://github.com/phendriksnl/nextlab/blob/main/voorbeelden/werkbank/WERKBANK.md">Werkbankgids</a></div>
+    <p>
+      Hulp nodig op een tweede computer? <a href="https://vonkbrug.barfu.nl/"><b>Vonkbrug</b></a> is een apart
+      Linux-proefproject voor lokale hulp op hetzelfde wifi- of kabelnetwerk via Zenoh, SSH, rsync en schermdeling.
+      Het wordt ontwikkeld als zelfstandig sideproject voor toekomstige opname in NextLAB.
+    </p>
+    <p>
+      Begin met een fictieve sensor in de browser. Kies daarna op je eigen laptop een seriële poort en bespreek
+      één meting tegelijk met de AI. Voor USB-DFU en debugadapters zijn er aparte lokale tools.
+    </p>
+    <div class="knoppen">
+      <a class="knop primair" href="/werkbank/">Open de seriële lezer</a>
+      <a class="knop" href="https://github.com/phendriksnl/nextlab/blob/main/voorbeelden/werkbank/WERKBANK.md">Werkbankgids</a>
+      <a class="knop" href="https://vonkbrug.barfu.nl/">Vonkbrug ↗</a>
+    </div>
     <pre>nix develop github:phendriksnl/nextlab#werkbank
 nieuw-project --reparatie proefbank
 werkbank-check</pre>
+
     <h3>Maak je eigen Rust-app voor de browser</h3>
-    <p>Lees <a href="https://github.com/phendriksnl/nextlab/blob/main/AGENTS.md">Patricks werkwijze voor AI-agents</a>.
-    Het <a href="https://github.com/phendriksnl/nextlab/tree/main/voorbeelden/leestijd">voorbeeld Leestijd</a>
-    laat zien hoe Rust rekent, WebAssembly de code in je browser uitvoert en Nix de website bouwt.</p>
+    <p>
+      Lees <a href="https://github.com/phendriksnl/nextlab/blob/main/AGENTS.md">Patricks werkwijze voor AI-agents</a>.
+      Het <a href="https://github.com/phendriksnl/nextlab/tree/main/voorbeelden/leestijd">voorbeeld Leestijd</a>
+      laat zien hoe Rust rekent, WebAssembly de code in je browser uitvoert en Nix de website bouwt.
+    </p>
     <div class="knoppen">
       <a class="knop primair" href="/leestijd/">Probeer Leestijd</a>
       <a class="knop" href="/AGENTS.md" download>Download AGENTS.md</a>
@@ -279,50 +304,45 @@ werkbank-check</pre>
 nieuw-project --wasm leestijd
 cd ~/projecten/leestijd
 cat WASM.md</pre>
-    <h3>Begin met een eigen vraag</h3>
-    <p>Start in een Nix-shell met een eigen vraag. De leeslijst en ideeënboom staan als Markdown in je project. De gids bevat een oefening om je eerste resultaat te testen.</p>
-    <pre>nix develop github:phendriksnl/nextlab#kern
-nieuw-project leesproef
-cd ~/projecten/leesproef
-nieuw-project --bron "Pro Git" https://git-scm.com/book/nl/v2
-nieuw-project --boom
-nieuw-project --gids</pre>
-    <p>De nieuwe images gebruiken lokale webpoorten. De VM-exports en het opstarten via Ventoy zijn experimenteel.</p>
-    <pre><code># 1. Project klonen
+
+    <h3>Project klonen en exports bouwen</h3>
+    <pre><code># 1. Repository klonen
 git clone https://github.com/phendriksnl/nextlab.git
-cd ai-werkplek
+cd nextlab
 
 # 2. Direct uitproberen in je huidige shell
 nix develop                # volledig profiel
 nix develop .#kern         # lichtgewicht (AI + CLI)
 
 # 3. Export bouwen voor Ventoy of hypervisor
-./scripts/exporteer.sh iso           # Ventoy Live ISO (zonder KVM)
+./scripts/exporteer.sh nextlab-iso   # NextLAB Desktop ISO (Plasma 6)
+./scripts/exporteer.sh lab-iso       # AI Lab ISO (Raaf / Flux)
+./scripts/exporteer.sh iso           # Compacte console-ISO (zonder KVM)
 ./scripts/exporteer.sh proxmox-lxc   # Proxmox LXC tarball (zonder KVM)
 ./scripts/exporteer.sh guest-lxc     # Gastcontainer met kernprofiel
 ./scripts/exporteer.sh vm-qcow2      # Universele QCOW2 VM (QEMU/libvirt/PVE)
-./scripts/exporteer.sh proxmox-vma   # Proxmox VMA backup (qmrestore)
-
-# 4. QCOW2 lokaal testen in QEMU/KVM
-./scripts/vm-test-lokaal.sh</code></pre>
+./scripts/exporteer.sh proxmox-vma   # Proxmox VMA backup (qmrestore)</code></pre>
     <div class="let">
-      <b>KVM-tip:</b> in een LXC-container zonder <code>/dev/kvm</code> bouwen <code>iso</code>, <code>proxmox-lxc</code> en
-      <code>guest-lxc</code> direct. Met <code>AI_TCG=1 ./scripts/exporteer.sh all</code> bouw je ook beide VM-images via software-emulatie. Controleer de bestanden met <code>cd export &amp;&amp; sha256sum -c SHA256SUMS</code>.
+      <b>KVM-tip:</b> in een LXC-container zonder <code>/dev/kvm</code> bouwen <code>iso</code>, <code>lab-iso</code>,
+      <code>nextlab-iso</code>, <code>proxmox-lxc</code> en <code>guest-lxc</code> direct.
+      Met <code>AI_TCG=1 ./scripts/exporteer.sh all</code> bouw je ook beide VM-images via software-emulatie.
+      Controleer de bestanden met <code>cd export &amp;&amp; sha256sum -c SHA256SUMS</code>.
     </div>
   </section>
 
   <section id="stack">
-    <h2>Wat zit er in de werkplek?</h2>
+    <h2>Wat zit er in NextLAB?</h2>
     <table>
       <thead>
         <tr><th>Categorie</th><th>Onderdelen</th></tr>
       </thead>
       <tbody>
         <tr><td><b>AI-agents</b></td><td><code>opencode2</code> (via <code>numtide/llm-agents.nix</code>), <code>opencode</code>, <code>claude-code</code>, <code>codex</code>, <code>gemini-cli</code></td></tr>
+        <tr><td><b>Desktop &amp; branding</b></td><td>KDE Plasma 6, BreezeDark, <code>nextlab-thema</code> (NextLAB / Raaf / Flux 4K), BIOS/UEFI splashes, <code>/etc/os-release</code></td></tr>
         <tr><td><b>Web &amp; multiplexer</b></td><td><code>opencode-web.service</code> (poort 4096), <code>ttyd</code> + <code>tuios</code> sessie <code>main</code> (poort 7681), <code>opencode-projecten</code> timer</td></tr>
-        <tr><td><b>Ontwikkeltools &amp; LSP</b></td><td>Rust (<code>rustup</code>, <code>sccache</code>, <code>cargo-sweep</code>, <code>cargo-zigbuild</code>), Node 22, Bun, Python/<code>uv</code>, Zig, GCC, <code>pyright</code>, <code>gopls</code>, <code>typescript-language-server</code>, <code>clang-tools</code>, <code>esptool</code></td></tr>
+        <tr><td><b>Ontwikkeltools &amp; werkbank</b></td><td>Rust (<code>rustup</code>, <code>sccache</code>, <code>cargo-sweep</code>, <code>cargo-zigbuild</code>), Node 22, Bun, Python/<code>uv</code>, Zig, GCC, LSP's, <code>esptool</code>, <code>dfu-util</code>, <code>openocd</code></td></tr>
         <tr><td><b>Dagelijkse CLI</b></td><td><code>git</code>, <code>gh</code>, <code>gitleaks</code>, <code>ripgrep</code>, <code>fd</code>, <code>fzf</code>, <code>bat</code>, <code>eza</code>, <code>delta</code>, <code>lazygit</code>, <code>btop</code>, <code>zoxide</code>, <code>jq</code>, <code>yq-go</code>, <code>direnv</code>, <code>shellcheck</code>, <code>ast-grep</code>, <code>syncthing</code></td></tr>
-        <tr><td><b>Tuning &amp; beveiliging</b></td><td>Nix <code>max-jobs=auto</code>, <code>nix-community</code> cache, <code>auto-optimise-store</code>, SSH alleen op sleutel, configureerbare firewall-bron-IP's</td></tr>
+        <tr><td><b>Tuning &amp; beveiliging</b></td><td>Nix <code>max-jobs=auto</code>, <code>nix-community</code> cache, <code>auto-optimise-store</code>, SSH alleen op sleutel, lokaal luisterende webdiensten</td></tr>
       </tbody>
     </table>
   </section>
@@ -330,17 +350,17 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
   <section id="roadmap">
     <h2>Roadmap</h2>
     <ol class="fasen">
-      <li><b>Inventarisatie van de werkplek</b> <span class="badge b-ok">klaar</span><br><span class="klein">Pakketten, systemd-units, Nix-tuning, sccache en projectregistratie in kaart gebracht.</span></li>
-      <li><b>Nix-flake &amp; modules</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>flake.nix</code>, <code>homeModules.default</code>, <code>nixosModules.default</code> en <code>devShells</code>.</span></li>
-      <li><b>Exports voor hypervisor &amp; Ventoy</b> <span class="badge b-ok">eerste versie</span><br><span class="klein"><code>iso</code>, <code>lab-iso</code>, <code>proxmox-lxc</code>, <code>guest-lxc</code>, <code>vm-qcow2</code> en <code>proxmox-vma</code>.</span></li>
-      <li><b>Een werkplek voor een teamgenoot</b> <span class="badge b-wip">proefversie</span><br><span class="klein">Eigen projecten en AI-account. De beheerder regelt de aanmelding en netwerkgrenzen. <a href="https://github.com/phendriksnl/nextlab/blob/main/docs/GASTWERKPLEK.md">Lees de gastgids</a>.</span></li>
-      <li><b>CI &amp; GitHub Releases</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatische checks en periodieke builds van ISO / LXC / QCOW2 als release-artefacten.</span></li>
-      <li><b>Ventoy-persistentie</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatisch aankoppelen van een persistente datapartitie voor projecten en configs.</span></li>
+      <li><b>Inventarisatie &amp; Nix-flake</b> <span class="badge b-ok">klaar</span><br><span class="klein">Pakketten, systemd-units, Nix-tuning, sccache, projectstarter en <code>AGENTS.md</code>.</span></li>
+      <li><b>Werkbank &amp; Rust/Wasm-voorbeeld</b> <span class="badge b-ok">klaar</span><br><span class="klein">Seriële lezer (Web Serial), <code>werkbank-check</code> (<code>dfu-util</code>/OpenOCD) en live demo Leestijd.</span></li>
+      <li><b>NextLAB rebranding &amp; desktop</b> <span class="badge b-ok">klaar</span><br><span class="klein">GitHub <code>phendriksnl/nextlab</code>, hostname/gebruiker <code>nextlab</code>, Plasma 6 theming en <code>nextlab.barfu.nl</code>.</span></li>
+      <li><b>Vonkbrug (remote hulp)</b> <span class="badge b-wip">apart proefproject</span><br><span class="klein">Lokale Zenoh-oproep, SSH, rsync en schermdeling. <a href="https://vonkbrug.barfu.nl/">Bekijk Vonkbrug</a>.</span></li>
+      <li><b>Een werkplek voor een teamgenoot</b> <span class="badge b-wip">proefversie</span><br><span class="klein">Eigen projecten en geïsoleerd <code>gast</code>-account. <a href="https://github.com/phendriksnl/nextlab/blob/main/docs/GASTWERKPLEK.md">Lees de gastgids</a>.</span></li>
+      <li><b>CI, Releases &amp; Ventoy-persistentie</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatische builds, fysieke opstarttests op Ventoy/Proxmox en persistente projectpartitie.</span></li>
     </ol>
   </section>
 
   <footer>
-    <span>ai-werkplek · Conceptsite (<code>noindex</code>)</span>
+    <span>NextLAB · Projectsite (<code>noindex</code>) · oude URL <code>ai-werkplek.barfu.nl</code> verwijst door</span>
     <span><a href="https://github.com/phendriksnl/nextlab">github.com/phendriksnl/nextlab</a> · MIT-licentie</span>
   </footer>
 </main>
