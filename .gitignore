@@ -10,6 +10,7 @@ export/
 boek/uit/
 site/boek/
 site/leestijd/
+site/werkbank/
 site/AGENTS.md
 .direnv/
 .DS_Store

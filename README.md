@@ -1,5 +1,18 @@
 # ai-werkplek
 
+## Reparatieproject
+
+```bash
+nix develop github:phendriksnl/ai-werkplek#werkbank
+nieuw-project --reparatie proefbank
+werkbank-check
+```
+
+[Werkbankgids](voorbeelden/werkbank/WERKBANK.md) · [Seriële lezer met demo](https://ai-werkplek.barfu.nl/werkbank/).
+Gebruik de tools lokaal op de Linux-machine met de kabel. De standaardcontrole
+toont de versies van dfu-util en OpenOCD. Alleen `werkbank-check --dfu` vraagt
+de DFU-lijst op. Er is geen automatische reset of firmware-upload.
+
 **Voor mens en AI:** [AGENTS.md](AGENTS.md) beschrijft Patricks werkwijze,
 de tools en de route van een Rust-idee naar een draaiende toepassing.
 `nieuw-project --agents` toont de instructies. Elk nieuw project krijgt een

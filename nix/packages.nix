@@ -3,12 +3,22 @@
 { pkgs, opencode2 ? null, includeUnfree ? true, includeEmbedded ? true }:
 
 let
+  werkbank = with pkgs; [
+    dfu-util
+    openocd
+    (writeShellApplication {
+      name = "werkbank-check";
+      runtimeInputs = [ dfu-util openocd ];
+      text = builtins.readFile ../voorbeelden/werkbank/werkbank-check.sh;
+    })
+  ];
   starter = pkgs.writeShellApplication {
     name = "nieuw-project";
     runtimeInputs = [ pkgs.coreutils pkgs.git ];
     runtimeEnv.AI_WERKWIJZE = ../docs/AI-WERKWIJZE.md;
     runtimeEnv.AI_AGENTS = ../AGENTS.md;
     runtimeEnv.AI_WASM = ../voorbeelden/leestijd;
+    runtimeEnv.AI_WERKBANK = ../voorbeelden/werkbank;
     text = builtins.readFile ./scripts/nieuw-project.sh;
   };
   basis = with pkgs; [
@@ -77,12 +87,12 @@ let
 
 in
 {
-  inherit basis webEnMultiplexer aiAgents devEnLsp embedded starter;
+  inherit basis webEnMultiplexer aiAgents devEnLsp embedded starter werkbank;
 
   # Lichte set voor snelle devShell of live-ISO op beperkte hardware
-  kern = basis ++ webEnMultiplexer ++ aiAgents;
+  kern = basis ++ webEnMultiplexer ++ aiAgents ++ pkgs.lib.optionals includeEmbedded werkbank;
 
   # Volledige set zoals op de referentie-werkplek (CT 126)
   volledig = basis ++ webEnMultiplexer ++ aiAgents ++ devEnLsp
-    ++ pkgs.lib.optionals includeEmbedded embedded;
+    ++ pkgs.lib.optionals includeEmbedded (embedded ++ werkbank);
 }

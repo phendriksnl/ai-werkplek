@@ -9,6 +9,8 @@ DOEL="${1:-hetzner:/var/www/ai-werkplek/}"
 NIX=$(command -v nix || echo /nix/var/nix/profiles/default/bin/nix)
 demo=$("$NIX" build "$ROOT/voorbeelden/leestijd" --no-link --print-out-paths)
 mkdir -p "$ROOT/site/leestijd"
+mkdir -p "$ROOT/site/werkbank"
+install -m644 "$ROOT/voorbeelden/werkbank/"{index.html,WERKBANK.md} "$ROOT/site/werkbank/"
 install -m644 "$demo/index.html" "$demo/leestijd.wasm" "$ROOT/site/leestijd/"
 install -m644 "$ROOT/AGENTS.md" "$ROOT/site/AGENTS.md"
 

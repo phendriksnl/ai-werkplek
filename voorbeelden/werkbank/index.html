@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Werkbank · AI-werkplek</title>
+<style>
+body{margin:4vh auto;max-width:48rem;padding:1rem;background:#0b1017;color:#e6edf6;font:1rem/1.6 system-ui}
+header,button,select{font-weight:bold}header,a,label{color:#8ce99a}h1{line-height:1.15}
+button,select{font:inherit;border:1px solid #7cc4fa;border-radius:.5rem;padding:.55rem .85rem;margin:.3rem .2rem .3rem 0;color:inherit;background:#172438}
+button:enabled{cursor:pointer}button:enabled:hover,#start:enabled{color:#091320;background:#7cc4fa}
+:disabled{opacity:.52}pre{background:#111822;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;height:14rem;padding:1rem;border:1px solid #35445c;border-radius:.7rem}
+aside{border-left:3px solid #ffd479;padding-left:1rem}#status{color:#7cc4fa}
+</style>
+<main>
+<header>AI-WERKPLEK / WERKBANK</header>
+<h1>Wat meldt het apparaat?</h1>
+<p>Oefen met een fictieve sensor of lees maximaal 30 seconden seriële tekst op deze computer. De pagina stuurt geen meetgegevens naar de server of de AI.</p>
+<button id="demo">Voorbeeld laden</button>
+<a href="WERKBANK.md">Werkbankgids</a>
+<h2>USB-serieel · 8N1</h2>
+<aside>Gebruik alleen een gedocumenteerde, veilige servicepoort met toestemming van de eigenaar. De lezer verstuurt geen commando’s. Het openen of sluiten kan sommige apparaten resetten.</aside>
+<p id="support"></p>
+<label>Snelheid in baud
+<select id="baud"><option value="">Kies volgens handleiding</option>
+<option>4800</option><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label>
+<button id="start" disabled>Poort kiezen</button>
+<button id="stop" disabled>Stop</button>
+<p id="status" role="status">Nog geen meting.</p>
+<pre id="log" aria-label="Ontvangen tekst"></pre>
+<button id="clear">Scherm wissen</button>
+<p>Alleen de laatste 16.384 tekens blijven zichtbaar. Controleer je selectie en vervang privégegevens voordat je iets in een chat plakt.</p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let busy = false;
+if (!navigator.serial) el("support").textContent = "Web Serial ontbreekt. Gebruik Chrome of Edge op een desktop via HTTPS of localhost. De demo werkt ook zonder poort.";
+function controls(active) {
+  busy = active;
+  for (const id of ["demo","clear","baud"]) el(id).disabled = busy;
+  el("start").disabled = busy || !navigator.serial || !el("baud").value;
+}
+el("baud").onchange = () => controls(busy);
+el("demo").onclick = () => {
+  el("status").textContent = "Voorbeeld · fictieve gegevens, geen apparaat aangesloten voor deze proef.";
+  el("log").textContent = "t=0;temp_C=22.1;status=OK\nt=5;temp_C=;status=ONBEKEND\nt=10;temp_C=22.3;status=OK";
+};
+el("clear").onclick = () => {
+  el("log").textContent = "";
+  el("status").textContent = "Scherm gewist.";
+};
+el("start").onclick = async () => {
+  controls(true);
+  el("log").textContent = "";
+  el("status").textContent = "Selecteer de juiste poort in je browser.";
+  let port, reader, timer, geopend = false, gestopt = false;
+  const stop = () => {
+    if (gestopt) return;
+    gestopt = true;
+    el("stop").disabled = true;
+    reader.cancel().catch(() => {});
+  };
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({baudRate:Number(el("baud").value)});
+    geopend = true;
+    reader = port.readable.getReader();
+    el("stop").disabled = false;
+    el("stop").onclick = stop;
+    timer = setTimeout(stop, 30000);
+    el("status").textContent = "Live · luisteren gedurende maximaal 30 seconden…";
+    const decoder = new TextDecoder();
+    const log = el("log");
+    while (!gestopt) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      log.textContent = (log.textContent + decoder.decode(value,{stream:true})).slice(-16384);
+      log.scrollTop = log.scrollHeight;
+    }
+    el("status").textContent = log.textContent ? "Meting beëindigd." : "Geen tekst ontvangen.";
+  } catch (e) {
+    el("status").textContent = e.name === "NotFoundError" ? "Geen poort gekozen." : "Uitlezen mislukt. Controleer aansluiting, rechten en of de poort vrij is.";
+  } finally {
+    clearTimeout(timer);
+    el("stop").disabled = true;
+    el("stop").onclick = null;
+    reader?.releaseLock();
+    if (geopend) {
+      try { await port.close(); }
+      catch { el("status").textContent = "Sluiten mislukt. Controleer het apparaat."; }
+    }
+    controls(false);
+  }
+};
+</script>
+</html>

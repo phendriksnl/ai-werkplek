@@ -7,7 +7,12 @@ umask 077
 agents="${AI_AGENTS:-/usr/local/share/ai-werkplek/AGENTS.md}"
 voorbeeld="${AI_WASM:-/usr/local/share/ai-werkplek/leestijd}"
 wasm=0
+reparatie=0
 case "${1:-}" in
+  --reparatie)
+    reparatie=1
+    voorbeeld="${AI_WERKBANK:-/usr/local/share/ai-werkplek/werkbank}"
+    shift ;;
   --agents)
     cat "$agents"
     exit 0 ;;
@@ -15,7 +20,7 @@ case "${1:-}" in
     wasm=1
     shift ;;
   --help|-h)
-    echo "nieuw-project [--wasm] NAAM [BASISMAP] | --agents | --gids | --bron TITEL URL | --boom"
+    echo "nieuw-project [--wasm|--reparatie] NAAM [BASISMAP] | --agents | --gids | --bron TITEL URL | --boom"
     exit 0 ;;
   --gids)
     cat "${AI_WERKWIJZE:-/usr/local/share/ai-werkplek/AI-WERKWIJZE.md}"
@@ -45,7 +50,7 @@ case "${1:-}" in
     exit 0 ;;
 esac
 if [[ $# -lt 1 || $# -gt 2 || ! $1 =~ ^[[:alnum:]][[:alnum:]_.-]*$ ]]; then
-  echo "Gebruik: nieuw-project [--wasm] <projectnaam> [doelmap]" >&2
+  echo "Gebruik: nieuw-project [--wasm|--reparatie] <projectnaam> [doelmap]" >&2
   exit 1
 fi
 
@@ -61,6 +66,10 @@ fi
 [[ -r $agents ]] || { echo "Instructies ontbreken: $agents" >&2; exit 1; }
 if (( wasm )); then
   bestanden=(.gitignore Cargo.toml Cargo.lock flake.nix flake.lock WASM.md src/lib.rs web/index.html test.mjs)
+elif (( reparatie )); then
+  bestanden=(index.html WERKBANK.md werkbank-check.sh werkbon.md)
+fi
+if (( wasm || reparatie )); then
   for bestand in "${bestanden[@]}"; do
     [[ -r "$voorbeeld/$bestand" ]] || { echo "Voorbeeld mist $bestand" >&2; exit 1; }
   done
@@ -91,6 +100,12 @@ Vul hier aan hoe je het project bouwt, test en draait.
 EOF
 
 cat "$agents" > "$DIR/AGENTS.md"
+if (( reparatie )); then
+  install -Dm600 "$voorbeeld/werkbon.md" "$DIR/prive/werkbon.md"
+  install -m600 "$voorbeeld/index.html" "$voorbeeld/WERKBANK.md" "$voorbeeld/werkbank-check.sh" "$DIR/"
+  printf '/prive/\n*.log\n*.bin\n*.hex\n*.dfu\n*.uf2\n*.elf\n' > "$DIR/.gitignore"
+  printf '# %s\n\nBegin met [WERKBANK.md](WERKBANK.md). Bewaar metingen alleen in de map prive/. De werkbon staat in prive/werkbon.md.\n' "$NAAM" > "$DIR/README.md"
+fi
 if (( wasm )); then
   for bestand in "${bestanden[@]}"; do
     install -Dm600 -- "$voorbeeld/$bestand" "$DIR/$bestand"

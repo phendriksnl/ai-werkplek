@@ -51,6 +51,9 @@
             '';
           };
 
+          werkbank = pkgs.mkShell {
+            packages = [ pakketten.starter ] ++ pakketten.werkbank;
+          };
           kern = pkgs.mkShell {
             name = "ai-werkplek-kern";
             packages = pakketten.kern;
@@ -189,6 +192,12 @@
             test -w "$HOME/projecten/leestijd/src/lib.rs"
             test -s "$HOME/projecten/leestijd/flake.lock"
             test -s "$HOME/projecten/leestijd/web/index.html"
+            nieuw-project --reparatie proefbank
+            bank="$HOME/projecten/proefbank"
+            test -s "$bank/prive/werkbon.md"
+            git -C "$bank" check-ignore prive/werkbon.md
+            test -s "$bank/index.html"
+            test -s "$bank/WERKBANK.md"
             test -s docs/BESLUITEN.md
             nieuw-project --gids | cmp - docs/AI-WERKWIJZE.md
             id=$(nieuw-project --bron 'Bron & test' https://example.org)
