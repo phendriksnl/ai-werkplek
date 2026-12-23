@@ -173,6 +173,39 @@
           dev-shell-default = self.devShells.x86_64-linux.default;
           dev-shell-kern = self.devShells.x86_64-linux.kern;
           home-deck = self.homeConfigurations.deck.activationPackage;
+          projectstarter = pkgs.runCommand "test-nieuw-project" {
+            nativeBuildInputs = [ self.packages.x86_64-linux.nieuw-project pkgs.git ];
+          } ''
+            export HOME="$TMPDIR"
+            nieuw-project --help
+            test ! -e "$HOME/projecten/--help"
+            nieuw-project proef
+            if nieuw-project proef || nieuw-project ../buiten; then exit 1; fi
+            cd "$HOME/projecten/proef"
+            test "$(git branch --show-current)" = main
+            test -s AGENTS.md
+            test -s docs/BESLUITEN.md
+            nieuw-project --gids | cmp - docs/AI-WERKWIJZE.md
+            id=$(nieuw-project --bron 'Bron & test' https://example.org)
+            grep -F "$id" LEESLIJST.md
+            nieuw-project --boom | grep -F "[$id]"
+            if nieuw-project --bron 'fout|veld' https://example.org; then exit 1; fi
+            touch "$out"
+          '';
+          gastrechten =
+            let
+              gast = self.nixosConfigurations.guest-lxc.config;
+              gedeeld = (self.nixosConfigurations.vm.extendModules {
+                modules = [ { services.aiWerkplek.guests.teamgenoot.enable = true; } ];
+              }).config;
+            in
+            assert gast.users.users.gast.extraGroups == [ ];
+            assert gast.nix.settings.trusted-users == [ "root" ];
+            assert gast.nix.settings.allowed-users == [ "root" ];
+            assert !gast.services.aiWerkplek.openFirewallForWeb;
+            assert lib.hasInfix "--hostname 127.0.0.1" gedeeld.systemd.services.opencode-teamgenoot.serviceConfig.ExecStart;
+            assert lib.hasInfix "--interface lo" gast.systemd.services.claude-web.serviceConfig.ExecStart;
+            pkgs.writeText "gast-controle" "ok";
           eval-exports = pkgs.writeText "eval-exports" (builtins.concatStringsSep "\n" [
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.iso.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.proxmox-lxc.drvPath)
