@@ -144,6 +144,9 @@
           ];
         };
 
+        nextlab = self.nixosConfigurations.lab.extendModules {
+          modules = [ ./nix/profiles/nextlab.nix ];
+        };
         lab = self.nixosConfigurations.live.extendModules {
           modules = [ ./nix/profiles/lab.nix ];
         };
@@ -163,6 +166,7 @@
         nieuw-project = (pakkettenVoor "x86_64-linux").starter;
         iso = self.nixosConfigurations.live.config.system.build.isoImage;
         lab-iso = self.nixosConfigurations.lab.config.system.build.isoImage;
+        nextlab-iso = self.nixosConfigurations.nextlab.config.system.build.isoImage;
         proxmox-lxc = self.nixosConfigurations.proxmox-lxc.config.system.build.tarball;
         guest-lxc = self.nixosConfigurations.guest-lxc.config.system.build.tarball;
         vm-qcow2 = self.nixosConfigurations.vm-qcow2.config.system.build.image;
@@ -232,6 +236,7 @@
             assert lib.hasInfix "--interface lo" gast.systemd.services.claude-web.serviceConfig.ExecStart;
             pkgs.writeText "gast-controle" "ok";
           eval-exports = pkgs.writeText "eval-exports" (builtins.concatStringsSep "\n" [
+            (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.nextlab-iso.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.lab-iso.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.iso.drvPath)
             (builtins.unsafeDiscardStringContext self.packages.x86_64-linux.proxmox-lxc.drvPath)

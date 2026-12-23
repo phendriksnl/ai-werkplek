@@ -10,6 +10,19 @@ De `iso`-export van `ai-werkplek` is een hybride **UEFI + Legacy BIOS** live- en
 
 De consoleversie staat in `export/ai-werkplek-live.iso`.
 
+## NextLAB (eigen distro-branding)
+
+`./scripts/exporteer.sh nextlab-iso` maakt `export/nextlab-live.iso` met volume-ID `NEXTLAB`.
+Dit is een eigen NixOS-distributie op basis van AI Lab (KDE Plasma 6) met:
+
+- eigen `os-release` (`NextLAB`), hostnaam `nextlab` en welkomstmelding;
+- eigen BIOS/EFI-bootachtergronden (`art/nextlab-boot-bios.png` en `art/nextlab-boot-efi.png`)
+  en bootmenu-label `— NextLAB Live`;
+- eigen **4K-wallpaper** (`art/NextLAB.jpg`), vectorlogo (`art/nextlab-logo.svg`) en
+  KDE *Over dit systeem*-profiel (`kcm-about-distrorc`);
+- thema-switcher `nextlab-thema nextlab|raaf|flux` (start standaard met **NextLAB**, met
+  **Raaf** en **Flux** als keuze op het bureaublad).
+
 ## AI Lab met KDE Plasma 6
 
 `./scripts/exporteer.sh lab-iso` maakt `export/ai-werkplek-lab.iso`.

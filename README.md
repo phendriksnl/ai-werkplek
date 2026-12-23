@@ -1,5 +1,14 @@
 # ai-werkplek
 
+## NextLAB (NixOS Live Desktop)
+
+[![NextLAB 4K-achtergrond met zeshoekig embleem en oscilloscoopgolven](art/NextLAB.jpg)](docs/VENTOY.md)
+
+`./scripts/exporteer.sh nextlab-iso` bouwt **NextLAB** (`export/nextlab-live.iso`): een eigen
+NixOS-distributie op basis van AI Lab (KDE Plasma 6) met eigen OS-branding (`os-release`,
+bootmenu, BIOS/EFI-splashes en KDE *Over dit systeem*-logo), 4K-wallpaper en `nextlab-thema`
+(`nextlab` als standaard, plus `raaf` en `flux`).
+
 ## AI Lab · KDE Plasma 6
 
 [![Raaf: geometrische vogel en blauwe printbanen](art/Raaf.jpg)](docs/VENTOY.md)
@@ -96,6 +105,7 @@ Of importeer `self.homeModules.default` / `self.nixosModules.default` in je eige
 ./scripts/exporteer.sh vm-qcow2      # Universele QCOW2 VM-image (QEMU/libvirt/Proxmox)
 ./scripts/exporteer.sh proxmox-vma   # Proxmox VMA-backup voor `qmrestore`
 ./scripts/exporteer.sh lab-iso       # KDE Plasma 6 voor Ventoy
+./scripts/exporteer.sh nextlab-iso   # NextLAB distro (KDE Plasma 6 + eigen branding/wallpaper)
 AI_TCG=1 ./scripts/exporteer.sh all  # Alle zes, ook op een bouwmachine zonder KVM
 (cd export && sha256sum -c SHA256SUMS)
 ```

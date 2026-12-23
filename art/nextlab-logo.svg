@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="nlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14e7fd"/>
+      <stop offset="100%" stop-color="#a77dff"/>
+    </linearGradient>
+    <linearGradient id="nlBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#070c16"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#nlBg)" stroke="url(#nlGrad)" stroke-width="6"/>
+  <!-- Zeshoek -->
+  <polygon points="128,38 206,83 206,173 128,218 50,173 50,83" fill="none" stroke="url(#nlGrad)" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Gestileerde N + oscilloscoop-puls -->
+  <polyline points="84,166 84,92 146,162 172,92" fill="none" stroke="#14e7fd" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="62,128 92,128 106,104 128,154 148,118 162,128 194,128" fill="none" stroke="#a77dff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="84" cy="92" r="6" fill="#baffff"/>
+  <circle cx="172" cy="92" r="6" fill="#e5d4ff"/>
+</svg>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bouw export-artefacten voor ai-werkplek (hypervisor-VM, Proxmox LXC, Ventoy ISO).
-# Gebruik: ./scripts/exporteer.sh [iso|lab-iso|proxmox-lxc|guest-lxc|vm-qcow2|proxmox-vma|all]
+# Gebruik: ./scripts/exporteer.sh [iso|lab-iso|nextlab-iso|proxmox-lxc|guest-lxc|vm-qcow2|proxmox-vma|all]
 set -euo pipefail
 
 DOEL="${1:-iso}"
@@ -42,7 +42,7 @@ bouw_doel() {
 }
 
 case "$DOEL" in
-  iso|lab-iso)
+  iso|lab-iso|nextlab-iso)
     bouw_doel "$DOEL"
     echo "Kopieer de .iso naar de hoofdmap van je Ventoy USB-stick (zie docs/VENTOY.md)."
     ;;
@@ -69,7 +69,7 @@ case "$DOEL" in
     ;;
   *)
     echo "Onbekend doel: $DOEL" >&2
-    echo "Gebruik: $0 [iso|lab-iso|proxmox-lxc|guest-lxc|vm-qcow2|proxmox-vma|all]" >&2
+    echo "Gebruik: $0 [iso|lab-iso|nextlab-iso|proxmox-lxc|guest-lxc|vm-qcow2|proxmox-vma|all]" >&2
     exit 1
     ;;
 esac
