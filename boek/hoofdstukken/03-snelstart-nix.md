@@ -9,7 +9,7 @@ Met `nix develop` laad je de complete gereedschapskist in één shell, zonder ie
 aan je systeem te veranderen:
 
 ```bash
-git clone https://github.com/phendriksnl/ai-werkplek.git
+git clone https://github.com/phendriksnl/nextlab.git
 cd ai-werkplek
 
 # Volledige omgeving (incl. compilers en LSP's)
@@ -37,7 +37,7 @@ aan, of importeer `homeModules.default` in je eigen flake:
 
 ```nix
 {
-  inputs.ai-werkplek.url = "github:phendriksnl/ai-werkplek";
+  inputs.ai-werkplek.url = "github:phendriksnl/nextlab";
   inputs.nixpkgs.follows = "ai-werkplek/nixpkgs";
   inputs.home-manager.follows = "ai-werkplek/home-manager";
 

@@ -37,7 +37,7 @@ in
   networking.hostName = live "nextlab";
 
   # ISO-metadata & boot-branding (Ventoy / BIOS / UEFI)
-  image.baseName = live "nextlab-live";
+  image.baseName = live "nextlab-desktop";
   isoImage = {
     volumeID = live "NEXTLAB";
     edition = live "nextlab";
@@ -78,6 +78,6 @@ in
   };
 
   systemd.tmpfiles.rules = [
-    "C /home/deck/Desktop/NextLAB.desktop 0755 deck users - ${launcher "NextLAB" "${logo}" "${theme}/bin/nextlab-thema nextlab"}"
+    "C /home/nextlab/Desktop/NextLAB.desktop 0755 nextlab users - ${launcher "NextLAB" "${logo}" "${theme}/bin/nextlab-thema nextlab"}"
   ];
 }

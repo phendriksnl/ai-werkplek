@@ -68,7 +68,7 @@ Wil je een blijvende installatie op een SSD/NVMe of VM-schijf?
 1. Partitioneer de schijf met `parted` / `gdisk` (bijv. 512 MB ESP op `/boot` + ext4 root `/` met label `nixos`).
 2. Formatteer en mount onder `/mnt` en `/mnt/boot`.
 3. Genereer je hardwareconfig: `sudo nixos-generate-config --root /mnt`.
-4. Neem `github:phendriksnl/ai-werkplek` (of de lokale repo) op als flake-input in `/mnt/etc/nixos/flake.nix` en activeer `aiWerkplek.nixosModules.default` met je eigen SSH-sleutel en instellingen.
+4. Neem `github:phendriksnl/nextlab` (of de lokale repo) op als flake-input in `/mnt/etc/nixos/flake.nix` en activeer `aiWerkplek.nixosModules.default` met je eigen SSH-sleutel en instellingen.
 5. Voer `sudo nixos-install --flake /mnt/etc/nixos#<host>` uit en herstart.
 
 ## Tips voor Ventoy

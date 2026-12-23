@@ -16,7 +16,7 @@
 
   services.qemuGuest.enable = lib.mkForce false;
   boot.kernelParams = lib.mkForce [ ];
-  image.baseName = lib.mkForce "ai-werkplek-gast-lxc";
+  image.baseName = lib.mkForce "nextlab-gast-lxc";
 
   # Aparte container voor een teamgenoot: standaard kernprofiel zonder wachtwoordloze sudo
   # en zonder onbedoelde toegang tot beheertools.

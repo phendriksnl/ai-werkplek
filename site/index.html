@@ -125,7 +125,7 @@
     <a href="#targets">3 manieren</a>
     <a href="#stack">Stack</a>
     <a href="#roadmap">Roadmap</a>
-    <a href="https://github.com/phendriksnl/ai-werkplek">GitHub</a>
+    <a href="https://github.com/phendriksnl/nextlab">GitHub</a>
   </nav>
 </div></header>
 
@@ -144,9 +144,9 @@
 
   <div class="knoppen">
     <a class="knop primair" href="/boek/werkplekboek.pdf">Het Werkplekboek · PDF</a>
-    <a class="knop" href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/AI-WERKWIJZE.md">Hoe ik AI gebruik</a>
+    <a class="knop" href="https://github.com/phendriksnl/nextlab/blob/main/docs/AI-WERKWIJZE.md">Hoe ik AI gebruik</a>
     <a class="knop primair" href="#targets">Bekijk de exports</a>
-    <a class="knop" href="https://github.com/phendriksnl/ai-werkplek">Repo: phendriksnl/ai-werkplek</a>
+    <a class="knop" href="https://github.com/phendriksnl/nextlab">Repo: phendriksnl/nextlab</a>
     <a class="knop" href="#snelstart">Snelstart</a>
   </div>
 
@@ -258,30 +258,30 @@
       <a href="Flux.jpg"><img src="Flux.jpg" width="100%" alt="Flux · violette chip" loading="lazy"></a>
     </div>
     <pre>./scripts/exporteer.sh lab-iso</pre>
-    <p><a href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/VENTOY.md">Bouwen en starten via Ventoy</a> · Automatische lokale aanmelding met beheerrechten. Sla je werk vóór afsluiten apart op.</p>
+    <p><a href="https://github.com/phendriksnl/nextlab/blob/main/docs/VENTOY.md">Bouwen en starten via Ventoy</a> · Automatische lokale aanmelding met beheerrechten. Sla je werk vóór afsluiten apart op.</p>
     <h3>Repareren aan de werkbank</h3>
     <p>Hulp nodig op een tweede computer? <a href="https://vonkbrug.barfu.nl/">Vonkbrug</a> is een apart Linux-proefproject voor lokale hulp via Zenoh, SSH en schermdeling. Het zit nog niet in de ISO.</p>
     <p>Begin met een fictieve sensor. Kies daarna op je eigen laptop een seriële poort en bespreek één meting tegelijk met de AI. Voor USB-DFU en debugadapters zijn er aparte lokale tools.</p>
     <div class="knoppen"><a class="knop primair" href="/werkbank/">Open de seriële lezer</a>
-    <a class="knop" href="https://github.com/phendriksnl/ai-werkplek/blob/main/voorbeelden/werkbank/WERKBANK.md">Werkbankgids</a></div>
-    <pre>nix develop github:phendriksnl/ai-werkplek#werkbank
+    <a class="knop" href="https://github.com/phendriksnl/nextlab/blob/main/voorbeelden/werkbank/WERKBANK.md">Werkbankgids</a></div>
+    <pre>nix develop github:phendriksnl/nextlab#werkbank
 nieuw-project --reparatie proefbank
 werkbank-check</pre>
     <h3>Maak je eigen Rust-app voor de browser</h3>
-    <p>Lees <a href="https://github.com/phendriksnl/ai-werkplek/blob/main/AGENTS.md">Patricks werkwijze voor AI-agents</a>.
-    Het <a href="https://github.com/phendriksnl/ai-werkplek/tree/main/voorbeelden/leestijd">voorbeeld Leestijd</a>
+    <p>Lees <a href="https://github.com/phendriksnl/nextlab/blob/main/AGENTS.md">Patricks werkwijze voor AI-agents</a>.
+    Het <a href="https://github.com/phendriksnl/nextlab/tree/main/voorbeelden/leestijd">voorbeeld Leestijd</a>
     laat zien hoe Rust rekent, WebAssembly de code in je browser uitvoert en Nix de website bouwt.</p>
     <div class="knoppen">
       <a class="knop primair" href="/leestijd/">Probeer Leestijd</a>
       <a class="knop" href="/AGENTS.md" download>Download AGENTS.md</a>
     </div>
-    <pre>nix develop github:phendriksnl/ai-werkplek#kern
+    <pre>nix develop github:phendriksnl/nextlab#kern
 nieuw-project --wasm leestijd
 cd ~/projecten/leestijd
 cat WASM.md</pre>
     <h3>Begin met een eigen vraag</h3>
     <p>Start in een Nix-shell met een eigen vraag. De leeslijst en ideeënboom staan als Markdown in je project. De gids bevat een oefening om je eerste resultaat te testen.</p>
-    <pre>nix develop github:phendriksnl/ai-werkplek#kern
+    <pre>nix develop github:phendriksnl/nextlab#kern
 nieuw-project leesproef
 cd ~/projecten/leesproef
 nieuw-project --bron "Pro Git" https://git-scm.com/book/nl/v2
@@ -289,7 +289,7 @@ nieuw-project --boom
 nieuw-project --gids</pre>
     <p>De nieuwe images gebruiken lokale webpoorten. De VM-exports en het opstarten via Ventoy zijn experimenteel.</p>
     <pre><code># 1. Project klonen
-git clone https://github.com/phendriksnl/ai-werkplek.git
+git clone https://github.com/phendriksnl/nextlab.git
 cd ai-werkplek
 
 # 2. Direct uitproberen in je huidige shell
@@ -333,7 +333,7 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
       <li><b>Inventarisatie van de werkplek</b> <span class="badge b-ok">klaar</span><br><span class="klein">Pakketten, systemd-units, Nix-tuning, sccache en projectregistratie in kaart gebracht.</span></li>
       <li><b>Nix-flake &amp; modules</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>flake.nix</code>, <code>homeModules.default</code>, <code>nixosModules.default</code> en <code>devShells</code>.</span></li>
       <li><b>Exports voor hypervisor &amp; Ventoy</b> <span class="badge b-ok">eerste versie</span><br><span class="klein"><code>iso</code>, <code>lab-iso</code>, <code>proxmox-lxc</code>, <code>guest-lxc</code>, <code>vm-qcow2</code> en <code>proxmox-vma</code>.</span></li>
-      <li><b>Een werkplek voor een teamgenoot</b> <span class="badge b-wip">proefversie</span><br><span class="klein">Eigen projecten en AI-account. De beheerder regelt de aanmelding en netwerkgrenzen. <a href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/GASTWERKPLEK.md">Lees de gastgids</a>.</span></li>
+      <li><b>Een werkplek voor een teamgenoot</b> <span class="badge b-wip">proefversie</span><br><span class="klein">Eigen projecten en AI-account. De beheerder regelt de aanmelding en netwerkgrenzen. <a href="https://github.com/phendriksnl/nextlab/blob/main/docs/GASTWERKPLEK.md">Lees de gastgids</a>.</span></li>
       <li><b>CI &amp; GitHub Releases</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatische checks en periodieke builds van ISO / LXC / QCOW2 als release-artefacten.</span></li>
       <li><b>Ventoy-persistentie</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatisch aankoppelen van een persistente datapartitie voor projecten en configs.</span></li>
     </ol>
@@ -341,7 +341,7 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
 
   <footer>
     <span>ai-werkplek · Conceptsite (<code>noindex</code>)</span>
-    <span><a href="https://github.com/phendriksnl/ai-werkplek">github.com/phendriksnl/ai-werkplek</a> · MIT-licentie</span>
+    <span><a href="https://github.com/phendriksnl/nextlab">github.com/phendriksnl/nextlab</a> · MIT-licentie</span>
   </footer>
 </main>
 </body>

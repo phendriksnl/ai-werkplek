@@ -36,7 +36,7 @@ De browserlezer spreekt geen DFU of SWD. Start op de **Linux-computer bij het
 apparaat** een kleine Nix-shell, ook zonder de volledige AI-omgeving:
 
 ```bash
-nix develop github:phendriksnl/ai-werkplek#werkbank
+nix develop github:phendriksnl/nextlab#werkbank
 werkbank-check
 ```
 

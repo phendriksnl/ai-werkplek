@@ -142,7 +142,7 @@ gereedschappen staan in beide standaardprofielen. Wie alleen de gereedschappen
 nodig heeft, gebruikt op een Linux-laptop met Nix:
 
 ```bash
-nix develop github:phendriksnl/ai-werkplek#werkbank
+nix develop github:phendriksnl/nextlab#werkbank
 ```
 
 De computer met de kabel doet de meting. Een AI-sessie op de server kan

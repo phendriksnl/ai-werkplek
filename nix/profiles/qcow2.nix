@@ -9,7 +9,7 @@
 
   virtualisation.diskSize = 24576;
   image = {
-    baseName = "ai-werkplek";
+    baseName = "nextlab";
     format = "qcow2";
     efiSupport = true;
   };

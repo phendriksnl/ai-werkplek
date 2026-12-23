@@ -8,9 +8,9 @@
   ];
 
   proxmox = {
-    filenameSuffix = "ai-werkplek";
+    filenameSuffix = "nextlab";
     qemuConf = {
-      name = "ai-werkplek";
+      name = "nextlab";
       cores = 4;
       memory = 8192;
       bios = "seabios";

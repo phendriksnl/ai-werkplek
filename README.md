@@ -21,7 +21,7 @@ Zie [Ventoy en de live-sessie](docs/VENTOY.md) voor de beperkingen.
 ## Reparatieproject
 
 ```bash
-nix develop github:phendriksnl/ai-werkplek#werkbank
+nix develop github:phendriksnl/nextlab#werkbank
 nieuw-project --reparatie proefbank
 werkbank-check
 ```

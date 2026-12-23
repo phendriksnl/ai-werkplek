@@ -66,7 +66,7 @@ gitleaks detect --source . --verbose
 
 ## Links
 
-- **Repository:** `https://github.com/phendriksnl/ai-werkplek`
+- **Repository:** `https://github.com/phendriksnl/nextlab`
 - **Overzichtssite:** `https://ai-werkplek.barfu.nl`
 - **Ventoy:** `https://www.ventoy.net`
 - **Nix:** `https://nixos.org`

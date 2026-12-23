@@ -40,7 +40,7 @@ in
 
     user = lib.mkOption {
       type = lib.types.str;
-      default = "deck";
+      default = "nextlab";
       description = "Primaire werkplekgebruiker.";
     };
 
@@ -267,7 +267,7 @@ in
       serviceConfig = {
         User = cfg.user;
         WorkingDirectory = "/home/${cfg.user}";
-        ExecStart = "${pkgs.ttyd}/bin/ttyd --interface lo --port ${toString cfg.terminalPort} --writable --check-origin --max-clients 3 -t titleFixed=ai-werkplek -t fontSize=15 ${pkgs.tuios}/bin/tuios attach -c main";
+        ExecStart = "${pkgs.ttyd}/bin/ttyd --interface lo --port ${toString cfg.terminalPort} --writable --check-origin --max-clients 3 -t titleFixed=nextlab -t fontSize=15 ${pkgs.tuios}/bin/tuios attach -c main";
         Restart = "on-failure";
         RestartSec = 3;
       };

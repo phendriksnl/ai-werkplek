@@ -3,7 +3,7 @@
 {
   system.stateVersion = "26.05";
 
-  networking.hostName = lib.mkDefault "ai-werkplek";
+  networking.hostName = lib.mkDefault "nextlab";
   networking.useDHCP = lib.mkDefault true;
 
   time.timeZone = lib.mkDefault "Europe/Amsterdam";
@@ -13,7 +13,7 @@
   services.qemuGuest.enable = lib.mkDefault true;
   services.aiWerkplek = {
     enable = true;
-    user = lib.mkDefault "deck";
+    user = lib.mkDefault "nextlab";
     profile = lib.mkDefault "volledig";
     enableWebServices = lib.mkDefault true;
     openFirewallForWeb = lib.mkDefault false;
@@ -25,7 +25,7 @@
 
   # Duidelijke welkomstmelding bij SSH/console-login
   users.motd = ''
-    Welkom bij ai-werkplek (NixOS)!
+    Welkom bij NextLAB (NixOS)!
       - OpenCode web-UI : http://127.0.0.1:4096
       - Webterminal     : http://127.0.0.1:7681  (tuios-sessie 'main')
       - Projecten       : ~/projecten       (automatisch aangemeld in OpenCode)

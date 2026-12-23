@@ -16,5 +16,5 @@
   # In LXC zijn qemu-guest en kernel-params niet nodig
   services.qemuGuest.enable = lib.mkForce false;
   boot.kernelParams = lib.mkForce [ ];
-  image.baseName = lib.mkForce "ai-werkplek-lxc";
+  image.baseName = lib.mkForce "nextlab-lxc";
 }

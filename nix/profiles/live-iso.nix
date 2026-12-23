@@ -7,9 +7,9 @@
     ./vm.nix
   ];
 
-  image.baseName = lib.mkForce "ai-werkplek-live";
+  image.baseName = lib.mkForce "nextlab-live";
   isoImage = {
-    volumeID = "AI_WERKPLEK";
+    volumeID = lib.mkDefault "NEXTLAB";
     makeEfiBootable = true;
     makeUsbBootable = true;
     squashfsCompression = "zstd";
@@ -25,7 +25,7 @@
   };
 
   # Auto-login op lokale tty1 zodat je direct op de live-werkplek zit
-  services.getty.autologinUser = lib.mkForce "deck";
+  services.getty.autologinUser = lib.mkForce "nextlab";
   services.qemuGuest.enable = lib.mkDefault true;
 
   # Netwerk direct actief via NetworkManager (makkelijk wifi op laptop via `nmtui`)

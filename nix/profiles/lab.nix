@@ -25,19 +25,19 @@ let
     OpenCode = launcher "OpenCode" "applications-development" "chromium http://127.0.0.1:4096";
     Werkbank = launcher "Werkbank" "utilities-system-monitor" "chromium file://${../../voorbeelden/werkbank}/index.html";
     Handleiding = launcher "Handleiding" "help-contents" "kate ${../../voorbeelden/werkbank}/WERKBANK.md ${../../AGENTS.md}";
-    Terminal = launcher "Terminal" "utilities-terminal" "konsole --workdir /home/deck/projecten";
+    Terminal = launcher "Terminal" "utilities-terminal" "konsole --workdir /home/nextlab/projecten";
     Raaf = launcher "Raaf" "preferences-desktop-wallpaper" "lab-thema raaf";
     Flux = launcher "Flux" "preferences-desktop-wallpaper" "lab-thema flux";
   };
 in {
-  image.baseName = live "ai-werkplek-lab";
-  isoImage.volumeID = live "AI_LAB";
+  image.baseName = live "nextlab-lab";
+  isoImage.volumeID = live "NEXTLAB_LAB";
   isoImage.edition = "lab";
   services.getty.autologinUser = live null;
   services.desktopManager.plasma6 = { enable = true; enableQt5Integration = false; };
   services.displayManager = {
     plasma-login-manager.enable = true;
-    autoLogin = { enable = true; user = "deck"; };
+    autoLogin = { enable = true; user = "nextlab"; };
   };
   services.udisks2.enable = true;
   fonts.fontconfig.enable = true;
@@ -53,8 +53,8 @@ in {
   environment.etc."xdg/autostart/ai-lab.desktop".source =
     launcher "AI-Lab" "preferences-desktop" "${theme}/bin/lab-thema raaf";
   systemd.tmpfiles.rules = [
-    "d /home/deck/Desktop 0755 deck users -"
-    "C /home/deck/.config/user-dirs.dirs 0644 deck users - ${pkgs.writeText "dirs" ''XDG_DESKTOP_DIR="$HOME/Desktop"''}"
+    "d /home/nextlab/Desktop 0755 nextlab users -"
+    "C /home/nextlab/.config/user-dirs.dirs 0644 nextlab users - ${pkgs.writeText "dirs" ''XDG_DESKTOP_DIR="$HOME/Desktop"''}"
   ] ++ lib.mapAttrsToList (name: file:
-    "C /home/deck/Desktop/${name}.desktop 0755 deck users - ${file}") shortcuts;
+    "C /home/nextlab/Desktop/${name}.desktop 0755 nextlab users - ${file}") shortcuts;
 }
