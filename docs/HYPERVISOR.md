@@ -11,6 +11,18 @@ De standaard VM-builds vereisen KVM. Voeg voor QCOW2 vóór de bouw een eigen pu
 
 > Let op: in een LXC-container zonder `/dev/kvm` (zoals CT 126) bouwen `iso` en `proxmox-lxc` soepel zonder KVM. `vm-qcow2` en `proxmox-vma` draai je bij voorkeur op een machine met `/dev/kvm` (zoals je Linux-desktop of een Proxmox-host met Nix).
 
+### Bouwen zonder KVM
+
+Met de vastgelegde nixpkgs-versie kan QEMU de helper-VM in software uitvoeren:
+
+```bash
+AI_TCG=1 ./scripts/exporteer.sh vm-qcow2
+AI_TCG=1 ./scripts/exporteer.sh proxmox-vma
+```
+
+Dit duurt langer. De uitzondering geldt alleen voor de bouw van de twee schijfimages.
+Controleer na een update van nixpkgs of QEMU nog steeds TCG ondersteunt.
+
 ## Proxmox VE — Optie A: VMA-restore (snelste VM)
 
 ```bash

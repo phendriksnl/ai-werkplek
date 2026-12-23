@@ -11,7 +11,17 @@ mkdir -p "$UITVOER"
 bouw_doel() {
   local target="$1"
   echo "==> Bouwen: .#$target"
-  nix build "$ROOT#$target" --out-link "$ROOT/result-$target"
+  if [[ ${AI_TCG:-0} == 1 && ( $target == vm-qcow2 || $target == proxmox-vma ) ]]; then
+    # De vastgelegde nixpkgs-versie gebruikt QEMU met accel=kvm:tcg.
+    # Alleen de helper-VM mag terugvallen op software-emulatie.
+    (cd "$ROOT" && nix build --impure --expr "
+      let f = builtins.getFlake (toString ./.);
+      in f.inputs.nixpkgs.lib.overrideDerivation f.packages.x86_64-linux.$target
+        (old: { requiredSystemFeatures = builtins.filter (s: s != \"kvm\") old.requiredSystemFeatures; })
+    " --out-link "$ROOT/result-$target")
+  else
+    nix build "$ROOT#$target" --out-link "$ROOT/result-$target"
+  fi
   if [ -f "$ROOT/result-$target" ]; then
     cp -Lf "$ROOT/result-$target" "$UITVOER/"
   else
