@@ -12,8 +12,13 @@ bouw_doel() {
   local target="$1"
   echo "==> Bouwen: .#$target"
   nix build "$ROOT#$target" --out-link "$ROOT/result-$target"
-  cp -Lf "$ROOT/result-$target"/* "$UITVOER/" 2>/dev/null || \
-    find "$ROOT/result-$target" -type f \( -name '*.iso' -o -name '*.qcow2' -o -name '*.vma*' -o -name '*.tar.xz' \) -exec cp -Lf {} "$UITVOER/" \;
+  if [ -f "$ROOT/result-$target" ]; then
+    cp -Lf "$ROOT/result-$target" "$UITVOER/"
+  else
+    find -L "$ROOT/result-$target" -type f \
+      \( -name '*.iso' -o -name '*.qcow2' -o -name '*.vma' -o -name '*.vma.zst' -o -name '*.tar.xz' \) \
+      -exec cp -Lf {} "$UITVOER/" \;
+  fi
   echo "==> Klaar: $target (zie $UITVOER/)"
 }
 
