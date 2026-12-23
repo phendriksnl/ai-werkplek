@@ -7,6 +7,8 @@ let
     name = "nieuw-project";
     runtimeInputs = [ pkgs.coreutils pkgs.git ];
     runtimeEnv.AI_WERKWIJZE = ../docs/AI-WERKWIJZE.md;
+    runtimeEnv.AI_AGENTS = ../AGENTS.md;
+    runtimeEnv.AI_WASM = ../voorbeelden/leestijd;
     text = builtins.readFile ./scripts/nieuw-project.sh;
   };
   basis = with pkgs; [

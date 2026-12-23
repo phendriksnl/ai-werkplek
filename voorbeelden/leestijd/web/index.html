@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leestijd · AI-werkplek</title>
+<style>
+body{max-width:32rem;margin:10vh auto;padding:1rem;font:1.1rem/1.5 system-ui;color:#12324a;background:#f2f7fa}
+label,input,output{display:block}input{font:inherit;margin:.3rem 0 1rem;padding:.45rem;width:90%}
+output{color:#08665c;font-size:1.6rem;font-weight:bold}
+</style>
+<main>
+<h1>Hoe lang lees je?</h1>
+<p>Iedere begonnen minuut telt mee. Je gegevens blijven in de browser.</p>
+<label>Aantal woorden<input id="aantal" type="number" min="0" max="4294967295" required value="1200"></label>
+<label>Woorden per minuut<input id="tempo" type="number" min="1" max="4294967295" required value="200"></label>
+<output id="resultaat" for="aantal tempo">Rekenmodule laden…</output>
+</main>
+<script type="module">
+const aantal = document.querySelector("#aantal");
+const tempo = document.querySelector("#tempo");
+const resultaat = document.querySelector("#resultaat");
+try {
+  const { instance } = await WebAssembly.instantiateStreaming(fetch("./leestijd.wasm"));
+  function toon() {
+    if (!aantal.validity.valid || !tempo.validity.valid) {
+      resultaat.value = "Gebruik hele getallen. Kies een tempo boven nul.";
+      return;
+    }
+    const n = instance.exports.leestijd(aantal.valueAsNumber, tempo.valueAsNumber);
+    resultaat.value = `${n} ${n === 1 ? "minuut" : "minuten"}`;
+  }
+  document.addEventListener("input", toon);
+  toon();
+} catch {
+  resultaat.value = "Laden mislukt. Controleer het Wasm-bestand en de HTTP-server.";
+}
+</script>
+</html>

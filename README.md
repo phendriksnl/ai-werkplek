@@ -1,5 +1,19 @@
 # ai-werkplek
 
+**Voor mens en AI:** [AGENTS.md](AGENTS.md) beschrijft Patricks werkwijze,
+de tools en de route van een Rust-idee naar een draaiende toepassing.
+`nieuw-project --agents` toont de instructies. Elk nieuw project krijgt een
+bewerkbare kopie. Bestaande projecten blijven intact.
+
+```bash
+nix develop .#kern
+nieuw-project --wasm leestijd
+cd ~/projecten/leestijd
+cat WASM.md
+```
+
+[Bekijk het complete Rust/Wasm-voorbeeld](voorbeelden/leestijd/WASM.md).
+
 [Het Werkplekboek (PDF)](https://ai-werkplek.barfu.nl/boek/werkplekboek.pdf) ·
 [Hoe ik AI gebruik](docs/AI-WERKWIJZE.md) · [Gastwerkplek](docs/GASTWERKPLEK.md)
 

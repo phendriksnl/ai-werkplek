@@ -6,6 +6,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DOEL="${1:-hetzner:/var/www/ai-werkplek/}"
 [[ -s "$ROOT/site/boek/werkplekboek.pdf" ]] || "$ROOT/boek/bouw.sh"
+NIX=$(command -v nix || echo /nix/var/nix/profiles/default/bin/nix)
+demo=$("$NIX" build "$ROOT/voorbeelden/leestijd" --no-link --print-out-paths)
+mkdir -p "$ROOT/site/leestijd"
+install -m644 "$demo/index.html" "$demo/leestijd.wasm" "$ROOT/site/leestijd/"
+install -m644 "$ROOT/AGENTS.md" "$ROOT/site/AGENTS.md"
 
 echo "==> Uitrollen $ROOT/site/ -> $DOEL"
 rsync -a --delete "$ROOT/site/" "$DOEL"

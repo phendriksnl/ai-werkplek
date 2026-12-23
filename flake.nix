@@ -184,6 +184,11 @@
             cd "$HOME/projecten/proef"
             test "$(git branch --show-current)" = main
             test -s AGENTS.md
+            nieuw-project --agents | cmp - AGENTS.md
+            nieuw-project --wasm leestijd
+            test -w "$HOME/projecten/leestijd/src/lib.rs"
+            test -s "$HOME/projecten/leestijd/flake.lock"
+            test -s "$HOME/projecten/leestijd/web/index.html"
             test -s docs/BESLUITEN.md
             nieuw-project --gids | cmp - docs/AI-WERKWIJZE.md
             id=$(nieuw-project --bron 'Bron & test' https://example.org)

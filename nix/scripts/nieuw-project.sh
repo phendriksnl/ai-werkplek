@@ -4,9 +4,18 @@
 set -euo pipefail
 
 umask 077
+agents="${AI_AGENTS:-/usr/local/share/ai-werkplek/AGENTS.md}"
+voorbeeld="${AI_WASM:-/usr/local/share/ai-werkplek/leestijd}"
+wasm=0
 case "${1:-}" in
+  --agents)
+    cat "$agents"
+    exit 0 ;;
+  --wasm)
+    wasm=1
+    shift ;;
   --help|-h)
-    echo "nieuw-project NAAM [BASISMAP] | --gids | --bron TITEL URL | --boom"
+    echo "nieuw-project [--wasm] NAAM [BASISMAP] | --agents | --gids | --bron TITEL URL | --boom"
     exit 0 ;;
   --gids)
     cat "${AI_WERKWIJZE:-/usr/local/share/ai-werkplek/AI-WERKWIJZE.md}"
@@ -36,7 +45,7 @@ case "${1:-}" in
     exit 0 ;;
 esac
 if [[ $# -lt 1 || $# -gt 2 || ! $1 =~ ^[[:alnum:]][[:alnum:]_.-]*$ ]]; then
-  echo "Gebruik: nieuw-project <projectnaam> [doelmap]" >&2
+  echo "Gebruik: nieuw-project [--wasm] <projectnaam> [doelmap]" >&2
   exit 1
 fi
 
@@ -49,6 +58,13 @@ if [ -e "$DIR" ]; then
   exit 1
 fi
 
+[[ -r $agents ]] || { echo "Instructies ontbreken: $agents" >&2; exit 1; }
+if (( wasm )); then
+  bestanden=(.gitignore Cargo.toml Cargo.lock flake.nix flake.lock WASM.md src/lib.rs web/index.html test.mjs)
+  for bestand in "${bestanden[@]}"; do
+    [[ -r "$voorbeeld/$bestand" ]] || { echo "Voorbeeld mist $bestand" >&2; exit 1; }
+  done
+fi
 mkdir -p -- "$BASIS"
 mkdir -- "$DIR"
 mkdir -- "$DIR/docs" "$DIR/src"
@@ -74,16 +90,13 @@ Korte omschrijving van het doel van dit project.
 Vul hier aan hoe je het project bouwt, test en draait.
 EOF
 
-cat >"$DIR/AGENTS.md" <<EOF
-# Instructies voor AI-agents ($NAAM)
-
-- Taal: Nederlands (code en identifiers in stijl van de bestaande bestanden).
-- Werk stap voor stap: lees eerst \`README.md\`, \`TAXONOMIE.md\` en \`docs/BESLUITEN.md\` voordat je grotere keuzes maakt.
-- Houd de scope klein en controleerbaar: test wijzigingen voordat je zegt dat ze klaar zijn.
-- Zet **nooit** wachtwoorden, tokens, privésleutels of interne adressen in git.
-- Werk belangrijke inzichten of bronnen bij in \`LEESLIJST.md\` en nieuwe keuzes in \`docs/BESLUITEN.md\`.
-- Eerlijk over status: onderscheid duidelijk tussen wat werkt, wat experimenteel is en wat nog idee is.
-EOF
+cat "$agents" > "$DIR/AGENTS.md"
+if (( wasm )); then
+  for bestand in "${bestanden[@]}"; do
+    install -Dm600 -- "$voorbeeld/$bestand" "$DIR/$bestand"
+  done
+  printf '# %s\n\nZie [WASM.md](WASM.md) voor de leestijd-app, tests en lokale preview.\n' "$NAAM" > "$DIR/README.md"
+fi
 
 cat >"$DIR/LEESLIJST.md" <<EOF
 # Leeslijst — $NAAM

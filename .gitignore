@@ -9,6 +9,8 @@ result-*
 export/
 boek/uit/
 site/boek/
+site/leestijd/
+site/AGENTS.md
 .direnv/
 .DS_Store
 *.swp

@@ -249,6 +249,19 @@
 
   <section id="snelstart">
     <h2>Snelstart</h2>
+    <h3>Maak je eigen Rust-app voor de browser</h3>
+    <p>Lees <a href="https://github.com/phendriksnl/ai-werkplek/blob/main/AGENTS.md">Patricks werkwijze voor AI-agents</a>.
+    Het <a href="https://github.com/phendriksnl/ai-werkplek/tree/main/voorbeelden/leestijd">voorbeeld Leestijd</a>
+    laat zien hoe Rust rekent, WebAssembly de code in je browser uitvoert en Nix de website bouwt.</p>
+    <div class="knoppen">
+      <a class="knop primair" href="/leestijd/">Probeer Leestijd</a>
+      <a class="knop" href="/AGENTS.md" download>Download AGENTS.md</a>
+    </div>
+    <pre>nix develop github:phendriksnl/ai-werkplek#kern
+nieuw-project --wasm leestijd
+cd ~/projecten/leestijd
+cat WASM.md</pre>
+    <h3>Begin met een eigen vraag</h3>
     <p>Start in een Nix-shell met een eigen vraag. De leeslijst en ideeënboom staan als Markdown in je project. De gids bevat een oefening om je eerste resultaat te testen.</p>
     <pre>nix develop github:phendriksnl/ai-werkplek#kern
 nieuw-project leesproef
