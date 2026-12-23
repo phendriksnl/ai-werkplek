@@ -3,7 +3,14 @@
 { pkgs, opencode2 ? null, includeUnfree ? true, includeEmbedded ? true }:
 
 let
+  starter = pkgs.writeShellApplication {
+    name = "nieuw-project";
+    runtimeInputs = [ pkgs.coreutils pkgs.git ];
+    runtimeEnv.AI_WERKWIJZE = ../docs/AI-WERKWIJZE.md;
+    text = builtins.readFile ./scripts/nieuw-project.sh;
+  };
   basis = with pkgs; [
+    starter
     git
     gh
     gitleaks
@@ -68,7 +75,7 @@ let
 
 in
 {
-  inherit basis webEnMultiplexer aiAgents devEnLsp embedded;
+  inherit basis webEnMultiplexer aiAgents devEnLsp embedded starter;
 
   # Lichte set voor snelle devShell of live-ISO op beperkte hardware
   kern = basis ++ webEnMultiplexer ++ aiAgents;

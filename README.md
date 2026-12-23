@@ -1,5 +1,21 @@
 # ai-werkplek
 
+[Het Werkplekboek (PDF)](https://ai-werkplek.barfu.nl/boek/werkplekboek.pdf) ·
+[Hoe ik AI gebruik](docs/AI-WERKWIJZE.md) · [Gastwerkplek](docs/GASTWERKPLEK.md)
+
+```bash
+nix develop .#kern
+nieuw-project leesproef
+cd ~/projecten/leesproef
+nieuw-project --bron "Pro Git" https://git-scm.com/book/nl/v2
+nieuw-project --boom
+nieuw-project --gids
+```
+
+Elke starter maakt een eigen Git-map met leeslijst, taxonomie, agentinstructies,
+besluitenlog en een offline kopie van de gids. De volledige Leeswerk-server is apart.
+Voor de site: bouw eerst `./boek/bouw.sh`, daarna `./scripts/deploy-site.sh`.
+
 Een reproduceerbare **AI-ontwikkelwerkplek** als **Nix-flake**, gebaseerd op de dagelijkse setup op CT 126 (`werkplek`).
 Eén bron van waarheid om dezelfde werkplek op te zetten als:
 

@@ -31,6 +31,10 @@ case "$DOEL" in
     bouw_doel proxmox-lxc
     echo "Upload de .tar.xz naar Proxmox (local:vztmpl) en maak een unprivileged LXC met nesting=1 (zie docs/HYPERVISOR.md)."
     ;;
+  guest-lxc)
+    bouw_doel guest-lxc
+    echo "Upload de gast-template naar Proxmox (local:vztmpl) voor een geïsoleerde teamgenoot-LXC (zie docs/GASTWERKPLEK.md)."
+    ;;
   vm-qcow2)
     bouw_doel vm-qcow2
     echo "Importeer de .qcow2 in Proxmox ('qm importdisk') of libvirt/QEMU (zie docs/HYPERVISOR.md)."
@@ -40,13 +44,13 @@ case "$DOEL" in
     echo "Zet de .vma.zst op Proxmox en voer uit: qmrestore <bestand> <vmid> --storage <pool> (zie docs/HYPERVISOR.md)."
     ;;
   all)
-    for t in iso proxmox-lxc vm-qcow2 proxmox-vma; do
+    for t in iso proxmox-lxc guest-lxc vm-qcow2 proxmox-vma; do
       bouw_doel "$t"
     done
     ;;
   *)
     echo "Onbekend doel: $DOEL" >&2
-    echo "Gebruik: $0 [iso|proxmox-lxc|vm-qcow2|proxmox-vma|all]" >&2
+    echo "Gebruik: $0 [iso|proxmox-lxc|guest-lxc|vm-qcow2|proxmox-vma|all]" >&2
     exit 1
     ;;
 esac

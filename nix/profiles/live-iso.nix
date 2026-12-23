@@ -19,7 +19,7 @@
   services.aiWerkplek = {
     profile = lib.mkForce "kern";
     enableWebServices = true;
-    openFirewallForWeb = true;
+    openFirewallForWeb = false;
     # Op een live-stick is wachtwoordloos inloggen op de lokale console handig; SSH blijft beperkt
     allowPasswordlessSudo = true;
   };
@@ -44,9 +44,6 @@
     exfatprogs
   ];
 
-  # Voor directe lokale console-toegang in live-modus: leeg wachtwoord voor gebruiker deck op tty
-  # SSH-login met wachtwoord en root-login blijven UIT voor veiligheid.
-  users.users.deck.initialPassword = "ai-werkplek";
   services.openssh.settings = {
     PermitRootLogin = lib.mkForce "no";
     PasswordAuthentication = lib.mkForce false;

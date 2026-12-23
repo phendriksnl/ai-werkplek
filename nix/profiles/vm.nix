@@ -16,7 +16,7 @@
     user = lib.mkDefault "deck";
     profile = lib.mkDefault "volledig";
     enableWebServices = lib.mkDefault true;
-    openFirewallForWeb = lib.mkDefault true;
+    openFirewallForWeb = lib.mkDefault false;
   };
 
   # Zorg dat seriële console op hypervisors (Proxmox, virsh console, QEMU) werkt
@@ -26,8 +26,8 @@
   # Duidelijke welkomstmelding bij SSH/console-login
   users.motd = ''
     Welkom bij ai-werkplek (NixOS)!
-      - OpenCode web-UI : http://<ip>:4096  (wachtwoord: ~/.config/opencode/service.json)
-      - Webterminal     : http://<ip>:7681  (tuios-sessie 'main')
+      - OpenCode web-UI : http://127.0.0.1:4096
+      - Webterminal     : http://127.0.0.1:7681  (tuios-sessie 'main')
       - Projecten       : ~/projecten       (automatisch aangemeld in OpenCode)
       - Snelstart       : `t` (tuios attach) of `opencode2`
   '';

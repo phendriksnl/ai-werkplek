@@ -1,6 +1,6 @@
 # Importeren in een hypervisor
 
-`ai-werkplek` biedt drie hypervisor-exportformaten rechtstreeks vanuit `nixpkgs` (zonder extra generators):
+De standaard VM-builds vereisen KVM. Voeg voor QCOW2 vóór de bouw een eigen publieke sleutel toe via `services.aiWerkplek.authorizedKeys` in `nix/profiles/qcow2.nix`. Er is geen standaardwachtwoord. Gebruik voor LXC `pct enter` om je sleutel te installeren. Zie ook [de gastgids](GASTWERKPLEK.md).
 
 | Commando | Uitvoer | Beste voor | Bouwt zonder KVM? |
 |---|---|---|---|
@@ -21,7 +21,7 @@ scp export/vzdump-qemu-ai-werkplek.vma.zst root@<proxmox>:/var/lib/vz/dump/
 qmrestore /var/lib/vz/dump/vzdump-qemu-ai-werkplek.vma.zst 200 --storage local-zfs
 
 # 3. Cloud-init instellen (netwerk + SSH-sleutel)
-qm set 200 --sshkeys ~/.ssh/id_ed25519.pub --ipconfig0 ip=dhcp
+qm set 200 --ciuser deck --sshkeys ~/.ssh/id_ed25519.pub --ipconfig0 ip=dhcp
 qm start 200
 ```
 
@@ -33,7 +33,8 @@ qm create 201 --name ai-werkplek --memory 8192 --cores 4 --bios ovmf \
   --efidisk0 local-zfs:0,efitype=4m --net0 virtio,bridge=vmbr0 --scsihw virtio-scsi-pci
 
 # 2. Importeer QCOW2-schijf
-qm importdisk 201 export/ai-werkplek.qcow2 local-zfs --format qcow2
+qm importdisk 201 export/ai-werkplek.qcow2 local-zfs
+qm config 201 # gebruik hieronder het werkelijk toegewezen volume
 qm set 201 --scsi0 local-zfs:vm-201-disk-1,discard=on
 qm set 201 --boot order=scsi0 --serial0 socket --vga serial0
 qm start 201
@@ -48,7 +49,7 @@ Vergroot de schijf eventueel via de Proxmox GUI of `qm resize 201 scsi0 +50G`; h
 scp export/ai-werkplek-lxc*.tar.xz root@<proxmox>:/var/lib/vz/template/cache/
 
 # 2. Maak unprivileged container met nesting aan
-pct create 202 local:vztmpl/ai-werkplek-lxc-x86_64-linux.tar.xz \
+pct create 202 local:vztmpl/ai-werkplek-lxc.tar.xz \
   --hostname ai-werkplek --cores 4 --memory 8192 --rootfs local-zfs:40 \
   --net0 name=eth0,bridge=vmbr0,ip=dhcp --unprivileged 1 --features nesting=1
 pct start 202
@@ -61,10 +62,9 @@ pct start 202
 ./scripts/vm-test-lokaal.sh
 ```
 
-Poort-forwardings:
-- SSH: `ssh -p 2222 deck@127.0.0.1`
-- OpenCode web-UI: `http://127.0.0.1:4096`
-- Webterminal (`ttyd` + `tuios`): `http://127.0.0.1:7681`
+Voor de lokale webdiensten gebruik je een SSH-tunnel:
+`ssh -p 2222 -L 14096:127.0.0.1:4096 -L 17681:127.0.0.1:7681 deck@127.0.0.1`.
+Open daarna `http://127.0.0.1:14096` of `http://127.0.0.1:17681`.
 
 ## VirtualBox / Hyper-V
 

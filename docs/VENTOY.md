@@ -22,8 +22,7 @@ De ISO staat daarna in `export/` (bijv. `ai-werkplek-live-26.05-...-x86_64-linux
 Na het opstarten:
 - Je wordt automatisch ingelogd als gebruiker **`deck`** op `tty1` (met sudo zonder wachtwoord op de live-sessie).
 - Netwerk werkt via **NetworkManager** — bekabeld via DHCP of wifi via `nmtui`.
-- **OpenCode web-UI** draait op `http://<ip>:4096` (wachtwoord staat in `~/.config/opencode/service.json`).
-- **Webterminal** (`ttyd` → `tuios`) draait op `http://<ip>:7681`.
+- OpenCode en ttyd luisteren alleen lokaal. Start `opencode2` op de console of gebruik met een eigen sleutel een SSH-tunnel (zie Het Werkplekboek).
 - In de live-ISO wordt het lichte **`kern`**-profiel gebruikt zodat RAM-gebruik en ISO-grootte beperkt blijven.
 
 > Veiligheid: wachtwoord-login via **SSH** staat standaard uit. Voeg eerst je publieke SSH-sleutel toe aan `~/.ssh/authorized_keys` als je op afstand wilt inloggen.

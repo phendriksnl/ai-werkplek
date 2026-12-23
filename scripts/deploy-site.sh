@@ -5,6 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DOEL="${1:-hetzner:/var/www/ai-werkplek/}"
+[[ -s "$ROOT/site/boek/werkplekboek.pdf" ]] || "$ROOT/boek/bouw.sh"
 
 echo "==> Uitrollen $ROOT/site/ -> $DOEL"
 rsync -a --delete "$ROOT/site/" "$DOEL"

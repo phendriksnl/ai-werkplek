@@ -143,6 +143,8 @@
   </div>
 
   <div class="knoppen">
+    <a class="knop primair" href="/boek/werkplekboek.pdf">Het Werkplekboek · PDF</a>
+    <a class="knop" href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/AI-WERKWIJZE.md">Hoe ik AI gebruik</a>
     <a class="knop primair" href="#targets">Bekijk de exports</a>
     <a class="knop" href="https://github.com/phendriksnl/ai-werkplek">Repo: phendriksnl/ai-werkplek</a>
     <a class="knop" href="#snelstart">Snelstart</a>
@@ -151,7 +153,7 @@
   <section id="idee">
     <h2>Waarom dit project?</h2>
     <p>
-      De huidige werkplek (CT 126 op <code>slachtedyk</code>) is in de praktijk gegroeid tot een heel fijne setup:
+      De eerste werkplek groeide op een vaste Linux-server:
       <b>OpenCode 2</b> in de browser en terminal, <b>Claude Code</b>, <b>tuios</b> met persistente sessies via <b>ttyd</b>,
       snelle Nix- en Rust-builds met <code>sccache</code>, automatische projectregistratie en Syncthing.
     </p>
@@ -193,7 +195,7 @@
         <text x="165" y="198" text-anchor="middle" fill="#8ce99a" font-size="16" font-weight="700">1. Bestaande Linux + Nix</text>
         <text x="165" y="224" text-anchor="middle" fill="#bdcae0" font-size="13.5">nix develop (.#kern / default)</text>
         <text x="165" y="246" text-anchor="middle" fill="#bdcae0" font-size="13.5">home-manager switch --flake</text>
-        <text x="165" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Zoals CT 126 (Debian 13 + Nix)</text>
+        <text x="165" y="272" text-anchor="middle" fill="#93a4bc" font-size="12.5">Debian 13 + Nix</text>
 
         <!-- Midden: Hypervisor -->
         <rect x="340" y="168" width="280" height="128" rx="12" fill="#111822" stroke="#243246" stroke-width="1.5"/>
@@ -247,6 +249,14 @@
 
   <section id="snelstart">
     <h2>Snelstart</h2>
+    <p>Start in een Nix-shell met een eigen vraag. De leeslijst en ideeënboom staan als Markdown in je project. De gids bevat een oefening om je eerste resultaat te testen.</p>
+    <pre>nix develop github:phendriksnl/ai-werkplek#kern
+nieuw-project leesproef
+cd ~/projecten/leesproef
+nieuw-project --bron "Pro Git" https://git-scm.com/book/nl/v2
+nieuw-project --boom
+nieuw-project --gids</pre>
+    <p>De nieuwe images gebruiken lokale webpoorten. De VM-exports en het opstarten via Ventoy zijn experimenteel.</p>
     <pre><code># 1. Project klonen
 git clone https://github.com/phendriksnl/ai-werkplek.git
 cd ai-werkplek
@@ -288,10 +298,10 @@ nix develop .#kern         # lichtgewicht (AI + CLI)
   <section id="roadmap">
     <h2>Roadmap</h2>
     <ol class="fasen">
-      <li><b>Inventarisatie van CT 126</b> <span class="badge b-ok">klaar</span><br><span class="klein">Alle pakketten, systemd-units, Nix-tuning, sccache en projectregistratie in kaart gebracht.</span></li>
+      <li><b>Inventarisatie van de werkplek</b> <span class="badge b-ok">klaar</span><br><span class="klein">Pakketten, systemd-units, Nix-tuning, sccache en projectregistratie in kaart gebracht.</span></li>
       <li><b>Nix-flake &amp; modules</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>flake.nix</code>, <code>homeModules.default</code>, <code>nixosModules.default</code> en <code>devShells</code>.</span></li>
       <li><b>Exports voor hypervisor &amp; Ventoy</b> <span class="badge b-ok">klaar (eerste versie)</span><br><span class="klein"><code>iso</code>, <code>proxmox-lxc</code>, <code>vm-qcow2</code>, <code>proxmox-vma</code> en <code>scripts/exporteer.sh</code>.</span></li>
-      <li><b>Multi-user isolatie &amp; reverse-proxy sjablonen</b> <span class="badge b-plan">gepland</span><br><span class="klein">Optionele Caddy/Kanidm/oauth2-proxy configs en afgeschermde gastgebruikers (zoals het Ian-model).</span></li>
+      <li><b>Een werkplek voor een teamgenoot</b> <span class="badge b-wip">proefversie</span><br><span class="klein">Eigen projecten en AI-account. De beheerder regelt de aanmelding en netwerkgrenzen. <a href="https://github.com/phendriksnl/ai-werkplek/blob/main/docs/GASTWERKPLEK.md">Lees de gastgids</a>.</span></li>
       <li><b>CI &amp; GitHub Releases</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatische checks en periodieke builds van ISO / LXC / QCOW2 als release-artefacten.</span></li>
       <li><b>Ventoy-persistentie</b> <span class="badge b-plan">gepland</span><br><span class="klein">Automatisch aankoppelen van een persistente datapartitie voor projecten en configs.</span></li>
     </ol>

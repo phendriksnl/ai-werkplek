@@ -1,0 +1,56 @@
+---
+title: "Het Werkplekboek"
+subtitle: "Totstandkoming, architectuur en handleiding van ai-werkplek"
+author: "Patrick"
+date: "december 2026"
+lang: nl-NL
+documentclass: scrbook
+classoption:
+  - oneside
+  - open=any
+  - fontsize=11pt
+  - parskip=half
+  - headings=normal
+papersize: a4
+geometry:
+  - top=25mm
+  - bottom=28mm
+  - left=27mm
+  - right=27mm
+mainfont: TeX Gyre Pagella
+sansfont: TeX Gyre Heros
+monofont: DejaVuSansMono.ttf
+monofontoptions:
+  - Scale=0.82
+  - BoldFont=DejaVuSansMono-Bold.ttf
+  - ItalicFont=DejaVuSansMono-Oblique.ttf
+  - BoldItalicFont=DejaVuSansMono-BoldOblique.ttf
+linestretch: 1.08
+toc: true
+toc-depth: 1
+number-sections: true
+top-level-division: chapter
+colorlinks: true
+linkcolor: werkblauw
+urlcolor: werkblauw
+toccolor: black
+highlight-style: tango
+header-includes: |
+  \usepackage{xcolor}
+  \definecolor{werkblauw}{HTML}{1E5C8B}
+  \definecolor{werkaccent}{HTML}{B8860B}
+  \definecolor{werkgrijs}{HTML}{52606D}
+  \addtokomafont{disposition}{\color{werkblauw}}
+  \addtokomafont{chapterprefix}{\color{werkgrijs}}
+  \setkomafont{pagehead}{\normalfont\sffamily\small\color{werkgrijs}}
+  \setkomafont{pagenumber}{\normalfont\sffamily\small\color{werkgrijs}}
+  \usepackage[automark]{scrlayer-scrpage}
+  \pagestyle{scrheadings}
+  \usepackage{framed}
+  \renewenvironment{quote}{\def\FrameCommand{{\color{werkaccent}\vrule width 2.5pt}\hspace{8pt}}\MakeFramed{\advance\hsize-\width\FrameRestore}\small}{\endMakeFramed}
+  \usepackage{float}
+  \floatplacement{figure}{H}
+  \setcounter{secnumdepth}{1}
+  \raggedbottom
+  \setlength{\emergencystretch}{3em}
+---

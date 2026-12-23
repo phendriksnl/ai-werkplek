@@ -63,7 +63,13 @@
 
       # Herbruikbare modules voor eigen dotfiles/hosts
       homeModules.default = import ./nix/modules/home.nix { inherit opencode2Voor; };
-      nixosModules.default = import ./nix/modules/nixos.nix { inherit opencode2Voor; };
+      nixosModules.default = { ... }: {
+        imports = [
+          (import ./nix/modules/nixos.nix { inherit opencode2Voor; })
+          (import ./nix/modules/guest.nix { inherit opencode2Voor; })
+        ];
+      };
+      nixosModules.guest = import ./nix/modules/guest.nix { inherit opencode2Voor; };
 
       # Kant-en-klare Home Manager-configuratie voor Debian/Ubuntu + Nix (zoals CT 126)
       homeConfigurations.deck = home-manager.lib.homeManagerConfiguration {
@@ -126,6 +132,15 @@
           ];
         };
 
+        guest-lxc = lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            self.nixosModules.default
+            { nixpkgs.config = nixpkgsConfig; }
+            ./nix/profiles/guest-lxc.nix
+          ];
+        };
+
         live = lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
@@ -136,10 +151,13 @@
         };
       };
 
+      packages.aarch64-linux.nieuw-project = (pakkettenVoor "aarch64-linux").starter;
       # Export-artefacten voor hypervisors en Ventoy
       packages.x86_64-linux = {
+        nieuw-project = (pakkettenVoor "x86_64-linux").starter;
         iso = self.nixosConfigurations.live.config.system.build.isoImage;
         proxmox-lxc = self.nixosConfigurations.proxmox-lxc.config.system.build.tarball;
+        guest-lxc = self.nixosConfigurations.guest-lxc.config.system.build.tarball;
         vm-qcow2 = self.nixosConfigurations.vm-qcow2.config.system.build.image;
         proxmox-vma = self.nixosConfigurations.proxmox-vma.config.system.build.VMA;
         vm-toplevel = self.nixosConfigurations.vm.config.system.build.toplevel;

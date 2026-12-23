@@ -31,6 +31,8 @@ let
     runtimeInputs = [ pkgs.bash pkgs.coreutils pkgs.cargo-sweep pkgs.nix ];
     text = builtins.readFile ../scripts/werkplek-opruimen.sh;
   };
+
+  proxy = cfg.openFirewallForWeb && cfg.allowedWebSourceIPs != [ ];
 in
 {
   options.services.aiWerkplek = {
@@ -105,13 +107,13 @@ in
     allowedWebSourceIPs = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
-      description = "Beperk poorten 4096/7681 in de firewall tot deze IP's (leeg = open op vertrouwde interface).";
+      description = "IPv4-adressen van vertrouwde proxies voor OpenCode. Leeg betekent alleen lokaal.";
     };
 
     openFirewallForWeb = lib.mkOption {
       type = lib.types.bool;
-      default = true;
-      description = "Open poorten voor opencode-web en terminal-web in de NixOS firewall.";
+      default = false;
+      description = "Open OpenCode voor expliciet toegestane proxies.";
     };
 
     enableSyncthing = lib.mkOption {
@@ -174,6 +176,7 @@ in
     environment.systemPackages =
       (if cfg.profile == "kern" then pakketten.kern else pakketten.volledig)
       ++ [ opencodeProjectenScript opruimenScript ];
+    environment.shellAliases.t = "tuios attach -c main";
 
     # SSH standaard aan (sleutel-login aanbevolen)
     services.openssh = {
@@ -218,7 +221,7 @@ in
           let
             corsFlags = lib.concatMapStringsSep " " (o: "--cors ${lib.escapeShellArg o}") cfg.allowedCorsOrigins;
           in
-          "${opencodePkg}/bin/${if cfg.useOpencode2 && (opencode2Voor pkgs.stdenv.hostPlatform.system) != null then "opencode2" else "opencode"} serve --service --hostname 0.0.0.0 --port ${toString cfg.opencodePort} ${corsFlags}";
+          "${opencodePkg}/bin/${if cfg.useOpencode2 && (opencode2Voor pkgs.stdenv.hostPlatform.system) != null then "opencode2" else "opencode"} serve --service --hostname ${if proxy then "0.0.0.0" else "127.0.0.1"} --port ${toString cfg.opencodePort} ${corsFlags}";
         ExecStartPost = "${opencodeProjectenScript}/bin/opencode-projecten ${projectDir}";
         Restart = "on-failure";
         RestartSec = 3;
@@ -264,7 +267,7 @@ in
       serviceConfig = {
         User = cfg.user;
         WorkingDirectory = "/home/${cfg.user}";
-        ExecStart = "${pkgs.ttyd}/bin/ttyd --port ${toString cfg.terminalPort} --writable --check-origin --max-clients 3 -t titleFixed=ai-werkplek -t fontSize=15 ${pkgs.tuios}/bin/tuios attach -c main";
+        ExecStart = "${pkgs.ttyd}/bin/ttyd --interface lo --port ${toString cfg.terminalPort} --writable --check-origin --max-clients 3 -t titleFixed=ai-werkplek -t fontSize=15 ${pkgs.tuios}/bin/tuios attach -c main";
         Restart = "on-failure";
         RestartSec = 3;
       };
@@ -301,13 +304,9 @@ in
     networking.nftables.enable = lib.mkIf (cfg.enableWebServices && cfg.openFirewallForWeb && cfg.allowedWebSourceIPs != [ ]) (lib.mkDefault true);
     networking.firewall = {
       enable = lib.mkDefault true;
-      allowedTCPPorts = lib.optionals (cfg.enableWebServices && cfg.openFirewallForWeb && cfg.allowedWebSourceIPs == [ ]) [
-        cfg.opencodePort
-        cfg.terminalPort
-      ];
       extraInputRules = lib.mkIf (cfg.enableWebServices && cfg.openFirewallForWeb && cfg.allowedWebSourceIPs != [ ]) ''
         ${lib.concatMapStringsSep "\n" (ip: ''
-          ip saddr ${ip} tcp dport { ${toString cfg.opencodePort}, ${toString cfg.terminalPort} } accept
+          ip saddr ${ip} tcp dport ${toString cfg.opencodePort} accept
         '') cfg.allowedWebSourceIPs}
       '';
     };
