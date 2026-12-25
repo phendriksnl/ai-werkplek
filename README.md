@@ -1,6 +1,6 @@
-# ai-werkplek
+# NextLAB (NixOS Live Desktop)
 
-## NextLAB (NixOS Live Desktop)
+> Repo heette eerder `ai-werkplek`.
 
 [![NextLAB 4K-achtergrond met zeshoekig embleem en oscilloscoopgolven](art/NextLAB.jpg)](docs/VENTOY.md)
 
