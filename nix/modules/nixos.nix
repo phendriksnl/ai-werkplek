@@ -149,7 +149,7 @@ in
 
     security.sudo.wheelNeedsPassword = !cfg.allowPasswordlessSudo;
 
-    # Nix build-optimalisaties (afgeleid van CT 126 tuning)
+    # Nix build-optimalisaties (afgeleid van de tuning van de referentie-werkplek)
     nix.settings = {
       experimental-features = [ "nix-command" "flakes" ];
       trusted-users = [ "root" cfg.user ];

@@ -1,4 +1,4 @@
-# Proxmox LXC template tarball (.tar.xz) — lichtgewicht NixOS-container variant (zoals CT 126).
+# Proxmox LXC template tarball (.tar.xz) — lichtgewicht NixOS-container variant (zoals de referentie-werkplek).
 # Bouwen (werkt zonder KVM!): nix build .#proxmox-lxc
 { modulesPath, lib, ... }:
 {

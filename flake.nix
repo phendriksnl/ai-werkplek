@@ -74,17 +74,17 @@
       };
       nixosModules.guest = import ./nix/modules/guest.nix { inherit opencode2Voor; };
 
-      # Kant-en-klare Home Manager-configuratie voor Debian/Ubuntu + Nix (zoals CT 126)
+      # Kant-en-klare Home Manager-configuratie voor Debian/Ubuntu + Nix (zoals de referentie-werkplek)
       homeConfigurations.deck = home-manager.lib.homeManagerConfiguration {
         pkgs = pkgsVoor "x86_64-linux";
         modules = [
           self.homeModules.default
-          {
+          ({ config, ... }: {
             home.username = "deck";
-            home.homeDirectory = "/home/deck";
+            home.homeDirectory = "/home/${config.home.username}";
             home.stateVersion = "26.05";
             aiWerkplek.enable = true;
-          }
+          })
         ];
       };
 

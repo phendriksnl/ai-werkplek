@@ -1,10 +1,25 @@
 #!/usr/bin/env bash
-# Rolt de statische NextLAB-website uit naar hetzner (/var/www/nextlab).
-# Vereist SSH-toegang tot `hetzner` (zie ~/projecten/homelab/deploy/caddy/sites/60-nextlab.caddy).
+# Rolt de statische NextLAB-website uit naar een webserver (rsync-doel, bv. host:/var/www/nextlab/).
+# Doel, in volgorde van voorrang:
+#   1. eerste argument:          ./scripts/deploy-site.sh host:/var/www/nextlab/
+#   2. omgevingsvariabele DOEL:  DOEL=host:/var/www/nextlab/ ./scripts/deploy-site.sh
+#   3. lokaal, niet-getrackt bestand ${XDG_CONFIG_HOME:-$HOME/.config}/nextlab/deploy.env
+#      (zie deploy.env.example in de repo).
+# Vereist SSH-toegang tot de webserver.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DOEL="${1:-hetzner:/var/www/nextlab/}"
+DEPLOY_ENV="${XDG_CONFIG_HOME:-$HOME/.config}/nextlab/deploy.env"
+if [[ -z "${1:-}" && -z "${DOEL:-}" && -f "$DEPLOY_ENV" ]]; then
+  # shellcheck source=/dev/null
+  . "$DEPLOY_ENV"
+fi
+DOEL="${1:-${DOEL:-}}"
+if [[ -z "$DOEL" ]]; then
+  echo "Fout: geen uitroldoel. Geef het als argument, zet DOEL, of maak $DEPLOY_ENV aan" >&2
+  echo "      (voorbeeld: deploy.env.example in de repo)." >&2
+  exit 1
+fi
 [[ -s "$ROOT/site/boek/werkplekboek.pdf" ]] || "$ROOT/boek/bouw.sh"
 NIX=$(command -v nix || echo /nix/var/nix/profiles/default/bin/nix)
 demo=$("$NIX" build "$ROOT/voorbeelden/leestijd" --no-link --print-out-paths)

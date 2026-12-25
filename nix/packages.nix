@@ -92,7 +92,7 @@ in
   # Lichte set voor snelle devShell of live-ISO op beperkte hardware
   kern = basis ++ webEnMultiplexer ++ aiAgents ++ pkgs.lib.optionals includeEmbedded werkbank;
 
-  # Volledige set zoals op de referentie-werkplek (CT 126)
+  # Volledige set zoals op de referentie-werkplek
   volledig = basis ++ webEnMultiplexer ++ aiAgents ++ devEnLsp
     ++ pkgs.lib.optionals includeEmbedded (embedded ++ werkbank);
 }

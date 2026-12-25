@@ -1,5 +1,5 @@
 # Home Manager module voor ai-werkplek.
-# Werkt zowel op NixOS als op Debian/Ubuntu + Nix (zoals CT 126).
+# Werkt zowel op NixOS als op Debian/Ubuntu + Nix (zoals de referentie-werkplek).
 { opencode2Voor ? (_: null) }:
 { config, lib, pkgs, ... }:
 

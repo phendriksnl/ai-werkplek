@@ -59,9 +59,9 @@ nieuw-project --gids
 
 Elke starter maakt een eigen Git-map met leeslijst, taxonomie, agentinstructies,
 besluitenlog en een offline kopie van de gids. De volledige Leeswerk-server is apart.
-Voor de site: bouw eerst `./boek/bouw.sh`, daarna `./scripts/deploy-site.sh`.
+Voor de site: bouw eerst `./boek/bouw.sh`, daarna `./scripts/deploy-site.sh` (uitroldoel: zie `deploy.env.example`).
 
-Een reproduceerbare **AI-ontwikkelwerkplek** als **Nix-flake**, gebaseerd op de dagelijkse setup op CT 126 (`werkplek`).
+Een reproduceerbare **AI-ontwikkelwerkplek** als **Nix-flake**, gebaseerd op de dagelijkse setup van de referentie-werkplek (een Debian 13 + Nix LXC-container).
 Eén bron van waarheid om dezelfde werkplek op te zetten als:
 
 1. **Nix-laag op bestaande Linux** (bijv. Debian 13 + Nix met Home Manager of `nix develop`).

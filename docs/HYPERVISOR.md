@@ -4,12 +4,12 @@ De standaard VM-builds vereisen KVM. Voeg voor QCOW2 vóór de bouw een eigen pu
 
 | Commando | Uitvoer | Beste voor | Bouwt zonder KVM? |
 |---|---|---|---|
-| `./scripts/exporteer.sh proxmox-lxc` | `*.tar.xz` | Proxmox VE LXC-container (lichtgewicht, zoals CT 126) | Ja |
+| `./scripts/exporteer.sh proxmox-lxc` | `*.tar.xz` | Proxmox VE LXC-container (lichtgewicht, zoals de referentie-werkplek) | Ja |
 | `./scripts/exporteer.sh iso` | `*.iso` | Ventoy USB of nieuwe VM vanaf CD booten & installeren | Ja |
 | `./scripts/exporteer.sh vm-qcow2` | `*.qcow2` | QEMU, KVM/libvirt, Proxmox (`qm importdisk`) | Meestal KVM aanbevolen |
 | `./scripts/exporteer.sh proxmox-vma` | `*.vma.zst` | Proxmox VE kant-en-klare VM-restore (`qmrestore`) | Meestal KVM aanbevolen |
 
-> Let op: in een LXC-container zonder `/dev/kvm` (zoals CT 126) bouwen `iso` en `proxmox-lxc` soepel zonder KVM. `vm-qcow2` en `proxmox-vma` draai je bij voorkeur op een machine met `/dev/kvm` (zoals je Linux-desktop of een Proxmox-host met Nix).
+> Let op: in een LXC-container zonder `/dev/kvm` (zoals de referentie-werkplek) bouwen `iso` en `proxmox-lxc` soepel zonder KVM. `vm-qcow2` en `proxmox-vma` draai je bij voorkeur op een machine met `/dev/kvm` (zoals je Linux-desktop of een Proxmox-host met Nix).
 
 ### Bouwen zonder KVM
 
